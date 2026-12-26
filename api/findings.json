@@ -1,0 +1,328 @@
+{
+ "about": "Machine-readable findings of Quinta Essentia dispatch 001. Model: Qwen4 35B A3B (40 MoE layers, 256 experts per layer, 8 used per token). Verify with code/reproduce.py on api/sequences/.",
+ "article": "https://pablo3616.github.io/quinta-essentia/Article.dc.html",
+ "data": {
+  "sequences": "api/sequences/index.json",
+  "reports": "api/prompts.txt",
+  "script": "code/reproduce.py",
+  "trace_patch": "code/expert-trace.patch",
+  "second_test": {
+   "data": "check40/data.json.gz",
+   "script": "code/check40.py"
+  }
+ },
+ "shared_conditions": "93 recorded answers, 125,072 generated tokens, Q4_K_XL weights, one laptop, temperature 0.6 (thinking) or 0.7, top_p 0.95. Prompt tokens are not counted.",
+ "findings": [
+  {
+   "id": "uneven-routing",
+   "claim": "Expert choice is far from even, but almost every expert is used.",
+   "numbers": {
+    "top8_of_256_share_of_calls_pct": 12,
+    "top64_of_256_share_of_calls_pct": 57,
+    "never_used_experts": 26,
+    "total_experts": 10240
+   },
+   "confidence": "high for this prompt set",
+   "limits": "Small fixed prompt set. 'Never used here' does not mean unused.",
+   "safe_actions": [
+    "Give frequently used experts faster storage or higher precision, then re-measure on your own prompts."
+   ],
+   "unsafe_actions": [
+    "Do not prune or delete experts because they were unused or rare in this sample."
+   ]
+  },
+  {
+   "id": "category-dependence",
+   "claim": "Which experts wake depends strongly on the kind of prompt.",
+   "numbers": {
+    "correlation_code_vs_facts": 0.07,
+    "correlation_facts_vs_pairs": 0.54
+   },
+   "confidence": "medium",
+   "limits": "Four hand-made categories; the multilingual one has 6 answers.",
+   "safe_actions": [
+    "Calibrate caches, quantisation or hot-expert lists on prompts like your real workload."
+   ],
+   "unsafe_actions": [
+    "Do not calibrate on one category and apply the result to all."
+   ]
+  },
+  {
+   "id": "specialists",
+   "claim": "About half of the apparent category specialists hold on other prompts.",
+   "numbers": {
+    "held_pct": 51,
+    "held_with_shuffled_labels_pct": 9
+   },
+   "confidence": "medium",
+   "limits": "20 random split halves of the same prompt set; not tested on an independent set.",
+   "safe_actions": [
+    "Treat a specialist as a hypothesis and check it on new prompts."
+   ],
+   "unsafe_actions": [
+    "Do not ablate or edit a single expert expecting to remove a whole skill."
+   ],
+   "second_test": {
+    "conditions": "40 new prompts, 15,960 generated tokens, answers capped at 400 tokens, temperature 0.7, thinking off, CPU only, no prefetch, no low-precision copies.",
+    "old_code_specialists": 377,
+    "held_on_new_code_pct": 87,
+    "base_rate_pct": 15,
+    "other_category_specialists_pct": "4-7",
+    "criterion": "used in >=5% of new code tokens and >2x the share on new history prompts (differs from the split test)"
+   },
+   "third_test": {
+    "data": "check100/data.json.gz",
+    "script": "code/check100.py",
+    "rule_fixed_before_run": true,
+    "by_category": {
+     "facts": {
+      "specialists": 199,
+      "passed": 129,
+      "pct": 64.8,
+      "ci": [
+       40.7,
+       70.9
+      ],
+      "base_pct": 5.2
+     },
+     "code": {
+      "specialists": 377,
+      "passed": 318,
+      "pct": 84.4,
+      "ci": [
+       76.7,
+       85.7
+      ],
+      "base_pct": 10.1
+     },
+     "pairs": {
+      "specialists": 82,
+      "passed": 28,
+      "pct": 34.1,
+      "ci": [
+       18.3,
+       47.6
+      ],
+      "base_pct": 4.8
+     },
+     "multilingual": {
+      "specialists": 271,
+      "passed": 208,
+      "pct": 76.8,
+      "ci": [
+       60.5,
+       82.7
+      ],
+      "base_pct": 5.8
+     }
+    },
+    "limits": "New prompts written by the authors; the 24 code prompts are reused from the second test; multilingual specialists are mostly Ukrainian/Polish."
+   },
+   "split_test_ci95_pct": {
+    "held": [
+     27.9,
+     61.6
+    ],
+    "held_shuffled_labels": [
+     1.9,
+     22.9
+    ]
+   }
+  },
+  {
+   "id": "ram-cache",
+   "claim": "A recency (LRU) cache of experts beats a fixed set of popular experts.",
+   "numbers": {
+    "expert_weights_gb": 21.9,
+    "mb_per_expert": 2.14,
+    "lru_hit_pct_at_7gb": 91,
+    "fixed_set_hit_pct_at_7gb": 60,
+    "disk_mb_per_token_at_7gb": 60
+   },
+   "confidence": "high for the method (matches the engine at 3.5 GB); the 7 GB figure is still simulated",
+   "limits": "Generated tokens only, plain LRU, answers replayed one after another.",
+   "safe_actions": [
+    "Cache experts by recency; size RAM with calc.html."
+   ],
+   "unsafe_actions": [
+    "Do not quote the I/O ceiling as achievable tokens per second."
+   ],
+   "second_test": {
+    "conditions": "40 new prompts, 15,960 generated tokens, answers capped at 400 tokens, temperature 0.7, thinking off, CPU only, no prefetch, no low-precision copies.",
+    "capacity_experts": 1648,
+    "engine_hit_pct": 78.7,
+    "simulated_hit_pct": 78.7
+   },
+   "ci95_7gb_hit_pct": [
+    90.6,
+    92.0
+   ],
+   "engine_7gb_test": {
+    "data": "check7gb/data.json.gz",
+    "script": "code/check7gb.py",
+    "cache_mb": 7300,
+    "experts_held": 2938,
+    "plain_engine_hit_pct": 89.0,
+    "plain_simulated_hit_pct": 89.0,
+    "lowprec_prefetch_hit_pct": 95.1,
+    "calls_served_by_lowprec_copy_pct": 31.4,
+    "limits": "40 prompts, desktop PC, CPU only; quality checked separately on next-token probabilities only (code and planning text), not on long answers.",
+    "lowprec_quality": {
+     "tool": "llama-perplexity --kl-divergence",
+     "reference": "full-precision experts",
+     "chunks": "8 x 1024 tokens per text type",
+     "cache_mb": 5400,
+     "kl_divergence": {
+      "code": 0.0089,
+      "planning_text": 0.0286
+     },
+     "perplexity_change_pct": {
+      "code": 0.18,
+      "planning_text": 0.18
+     },
+     "corpora_published": false
+    }
+   }
+  },
+  {
+   "id": "task-and-language",
+   "claim": "In code the task shapes routing more than the programming language; in Polish and German history questions the language shapes it more than the topic.",
+   "numbers": {
+    "code_same_task_other_language": 0.79,
+    "code_other_task_same_language": 0.59,
+    "history_other_question_same_language": 0.86,
+    "history_same_question_other_language": 0.69
+   },
+   "conditions": "40 new prompts, 15,960 generated tokens, answers capped at 400 tokens, temperature 0.7, thinking off, CPU only, no prefetch, no low-precision copies.",
+   "confidence": "medium-low",
+   "limits": "8 tasks, 3 programming languages, 2 natural languages; only 8 same-question pairs.",
+   "safe_actions": [
+    "Build cache or calibration sets that cover your languages as well as your tasks."
+   ],
+   "unsafe_actions": [
+    "Do not generalise the history result to other natural languages without measuring."
+   ]
+  },
+  {
+   "id": "miss-cost",
+   "claim": "On the test laptop, with a 4 GB expert cache and no next-layer prefetch, about a quarter of generation time is spent waiting for expert reads from SSD.",
+   "numbers": {
+    "wait_share_pct": 24,
+    "disk_experts_per_token": 64.5,
+    "wait_ms_per_disk_expert": 1.3,
+    "median_ms_per_token": 266
+   },
+   "data": "check-io/data.json.gz",
+   "script": "code/check_io.py",
+   "conditions": "8 prompts, 3,184 generated tokens, one laptop, CPU only.",
+   "confidence": "medium-low",
+   "limits": "The laptop was running other work during the measurement; one run, one SSD.",
+   "safe_actions": [
+    "Count waiting time, not only hit rate, when sizing RAM."
+   ],
+   "unsafe_actions": [
+    "Do not apply the milliseconds to another SSD or CPU."
+   ]
+  },
+  {
+   "id": "cache-vs-mmap",
+   "claim": "On the test laptop, under the same memory limit of 8 to 12 GB, the engine's expert cache ran three short prompts 1.6 to 2.6 times faster than stock mmap loading.",
+   "numbers": {
+    "seconds_cache_vs_mmap": {
+     "8GB": [
+      152,
+      396
+     ],
+     "10GB": [
+      130,
+      295
+     ],
+     "12GB": [
+      118,
+      193
+     ]
+    }
+   },
+   "data": "check-ram/data.json.gz",
+   "script": "code/check_ram.py",
+   "conditions": "3 prompts x 200 tokens, temperature 0, thinking off, CPU only, 4 threads, one laptop and one NVMe SSD, cgroup limit without swap, cache = limit - 4 GB, no prefetch, no low-precision copies, 3 runs per setting.",
+   "confidence": "medium",
+   "limits": "One machine and one SSD; short prompts; the limit emulates a smaller machine; the two modes round differently and their texts diverge.",
+   "safe_actions": [
+    "Expect the gap to shrink as more memory is available."
+   ],
+   "unsafe_actions": [
+    "Do not apply the ratios to another SSD, CPU or model.",
+    "Do not expect bit-identical text between cache and mmap."
+   ]
+  },
+  {
+   "id": "cache-rules",
+   "claim": "On the expert requests of the 93 published answers, LRU is within 1.5 points of the best usable replacement rule (S3-FIFO) at cache sizes of 4 to 10 GB.",
+   "numbers": {
+    "hit_percent_4_7_10GB": {
+     "Belady": [
+      90.64,
+      96.25,
+      98.39
+     ],
+     "S3FIFO": [
+      81.23,
+      91.78,
+      96.27
+     ],
+     "LRU": [
+      79.78,
+      91.23,
+      96.0
+     ]
+    }
+   },
+   "data": "check-cache/data.json.gz",
+   "script": "code/check_cache.py",
+   "conditions": "Simulation with libCacheSim 0.3.5: 40,023,040 requests, equal expert sizes, cold start, answers replayed one after another.",
+   "confidence": "medium",
+   "limits": "Hit rate only, no speed; only LRU is implemented in the engine; one model.",
+   "safe_actions": [
+    "Use LRU as a reasonable baseline for this model."
+   ],
+   "unsafe_actions": [
+    "Do not turn the hit-rate differences into speed figures."
+   ]
+  },
+  {
+   "id": "lowprec-tasks",
+   "claim": "Low-precision copies of the less used experts did not measurably lower task success on GSM8K (196 and 196 of 200) or HumanEval (150 full, 153 with copies, of 164).",
+   "numbers": {
+    "gsm8k_passed": [
+     196,
+     196
+    ],
+    "humaneval_passed": [
+     150,
+     153
+    ],
+    "tok_per_s_gsm8k": [
+     9.8,
+     11.4
+    ],
+    "tok_per_s_humaneval": [
+     9.0,
+     10.4
+    ]
+   },
+   "data": "check-tasks/data.json.gz",
+   "script": "code/check_tasks.py",
+   "conditions": "Temperature 0, thinking off, 7.3 GB expert cache, GTX 1060 desktop, no prefetch, one run per mode.",
+   "confidence": "medium",
+   "limits": "Sets near the top score; a loss of one or two points could be hidden; the share of low-precision calls was not recorded.",
+   "safe_actions": [
+    "Expect short code and arithmetic answers to pass at a similar rate."
+   ],
+   "unsafe_actions": [
+    "Do not claim that the copies have no effect on long or hard work."
+   ]
+  }
+ ],
+ "intervals_script": "code/intervals.py"
+}

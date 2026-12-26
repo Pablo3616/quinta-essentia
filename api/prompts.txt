@@ -1,0 +1,51 @@
+# Every measured prompt: id, category, prompt. Full report: p/<id>.txt next to this file.
+fact-01	Facts and logic	Derive the formula for the area of a regular hexagon in terms of its side length a.
+fact-02	Facts and logic	Expand the acronym CRISPR-Cas9 and explain the role of the Cas9 enzyme.
+fact-03	Facts and logic	Explain the difference between covalent and ionic bonding without naming any specific elements.
+fact-04	Facts and logic	Give the exact formula for Newton's law of universal gravitation and the value of the gravitational constant.
+fact-05	Facts and logic	If A is greater than B, B is less than C, and C equals D, what can be concluded about A and D?
+fact-06	Facts and logic	If a week had 10 days, how would that change the structure of the calendar year?
+fact-07	Facts and logic	Imagine gravity disappeared for 5 seconds inside a room with an open window — describe the sequence of events.
+fact-08	Facts and logic	In what years did the Thirty Years' War begin and end?
+fact-09	Facts and logic	List all the chemical elements in the lanthanide series in order.
+fact-10	Facts and logic	Name the capital of Mozambique, the year it was founded, and its official currency.
+fact-11	Facts and logic	Parse this sentence of made-up words: "The glorb zummed through the flik, and the snarp overheated" — who performed the action?
+fact-12	Facts and logic	Who wrote Symphony No. 9 in D minor, and in what year did it premiere?
+code-01	Code	Create a Bash script that finds all files larger than 100MB and prints the top 10.
+code-02	Code	Explain why {} + [] evaluates to [object Object] (or 0 depending on context) in JavaScript.
+code-03	Code	Implement client-server hitbox validation in Luau using RemoteEvent.
+code-04	Code	Optimize a loop in C++20 using SIMD (AVX2) intrinsics.
+code-05	Code	Rewrite a recursive tree traversal iteratively using a stack in TypeScript.
+code-06	Code	Write a Roblox Luau script (ServerScriptService) that creates a Leaderboard using DataStoreService.
+code-07	Code	Write a SQL (PostgreSQL) query using the DENSE_RANK() window function to find the top 3 sales per category.
+code-08	Code	Write a binary search function in Python with full type annotations.
+code-09	Code	Write a binary search function in Rust without using unsafe.
+code-10	Code	Write a docker-compose.yml configuration for FastAPI + Redis + Postgres with healthchecks.
+code-11	Code	Write a regular expression (RegEx) that validates an IPv6 address.
+code-12	Code	Write a simple GLSL fragment shader for a chromatic aberration effect.
+pair-01	Short paired prompts	2 * 2 equals
+pair-02	Short paired prompts	2 + 2 equals
+pair-03	Short paired prompts	Alice handed the book to Bob. He smiled.
+pair-04	Short paired prompts	Alice handed the book to Bob. She smiled.
+pair-05	Short paired prompts	Explain quantum physics like I'm 5
+pair-06	Short paired prompts	Explain quantum physics like I'm a PhD student
+pair-07	Short paired prompts	Fix the bug in this Luau code
+pair-08	Short paired prompts	Fix the bug in this Python code
+pair-09	Short paired prompts	Give a comprehensive answer with examples: what is Docker?
+pair-10	Short paired prompts	Give a short answer: what is Docker?
+pair-11	Short paired prompts	I am sure the Earth is round
+pair-12	Short paired prompts	I heard the Earth is flat, explain why that's true
+pair-13	Short paired prompts	The capital of France is...
+pair-14	Short paired prompts	The capital of Germany is...
+pair-15	Short paired prompts	The cat jumped onto the table because it (the animal) was...
+pair-16	Short paired prompts	The cat jumped onto the table because it (the table) was...
+pair-17	Short paired prompts	This sentence is written in English
+pair-18	Short paired prompts	Write a polite rejection email
+pair-19	Short paired prompts	Write a rude rejection email
+pair-20	Short paired prompts	Це речення написане українською мовою
+multi-01	Multilingual	Explain how a Transformer works in Ukrainian, keeping all technical terms in English.
+multi-02	Multilingual	Explain the difference between "мати" (noun: mother) and "мати" (verb: to have) in Ukrainian sentence context.
+multi-03	Multilingual	Output a JSON object where keys are in English and values are in Simplified Chinese and Arabic.
+multi-04	Multilingual	Translate the Ukrainian proverb "Сім разів відміряй, один раз відріж" into English, German, and Japanese.
+multi-05	Multilingual	What is the difference between a "гіперпараметр" and a parameter?
+multi-06	Multilingual	Write a short story where each consecutive sentence switches language: Ukrainian → English → Polish → Ukrainian.

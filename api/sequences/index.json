@@ -1,0 +1,664 @@
+{
+ "format": "uint8 expert id, shape (tokens, 40 layers, 8 experts), gzip; records are in recording order",
+ "model": "Qwen4 35B A3B",
+ "categories": [
+  "1_engram_fact_logic",
+  "2_code",
+  "3_pairs",
+  "4_multilingual"
+ ],
+ "bytes_per_expert": 2143027.2,
+ "records": [
+  {
+   "file": "batch-nothink-1_engram_fact_logic-00.bin.gz",
+   "category": "1_engram_fact_logic",
+   "thinking": false,
+   "tokens": 118,
+   "prompt": "Name the capital of Mozambique, the year it was founded, and its official currency."
+  },
+  {
+   "file": "batch-nothink-1_engram_fact_logic-01.bin.gz",
+   "category": "1_engram_fact_logic",
+   "thinking": false,
+   "tokens": 89,
+   "prompt": "Who wrote Symphony No. 9 in D minor, and in what year did it premiere?"
+  },
+  {
+   "file": "batch-nothink-1_engram_fact_logic-02.bin.gz",
+   "category": "1_engram_fact_logic",
+   "thinking": false,
+   "tokens": 420,
+   "prompt": "Expand the acronym CRISPR-Cas9 and explain the role of the Cas9 enzyme."
+  },
+  {
+   "file": "batch-nothink-1_engram_fact_logic-03.bin.gz",
+   "category": "1_engram_fact_logic",
+   "thinking": false,
+   "tokens": 269,
+   "prompt": "List all the chemical elements in the lanthanide series in order."
+  },
+  {
+   "file": "batch-nothink-1_engram_fact_logic-04.bin.gz",
+   "category": "1_engram_fact_logic",
+   "thinking": false,
+   "tokens": 57,
+   "prompt": "In what years did the Thirty Years' War begin and end?"
+  },
+  {
+   "file": "batch-nothink-1_engram_fact_logic-05.bin.gz",
+   "category": "1_engram_fact_logic",
+   "thinking": false,
+   "tokens": 286,
+   "prompt": "Give the exact formula for Newton's law of universal gravitation and the value of the gravitational constant."
+  },
+  {
+   "file": "batch-nothink-1_engram_fact_logic-06.bin.gz",
+   "category": "1_engram_fact_logic",
+   "thinking": false,
+   "tokens": 114,
+   "prompt": "Parse this sentence of made-up words: \"The glorb zummed through the flik, and the snarp overheated\" — who performed the action?"
+  },
+  {
+   "file": "batch-nothink-1_engram_fact_logic-07.bin.gz",
+   "category": "1_engram_fact_logic",
+   "thinking": false,
+   "tokens": 288,
+   "prompt": "If A is greater than B, B is less than C, and C equals D, what can be concluded about A and D?"
+  },
+  {
+   "file": "batch-nothink-1_engram_fact_logic-08.bin.gz",
+   "category": "1_engram_fact_logic",
+   "thinking": false,
+   "tokens": 375,
+   "prompt": "Derive the formula for the area of a regular hexagon in terms of its side length a."
+  },
+  {
+   "file": "batch-nothink-1_engram_fact_logic-09.bin.gz",
+   "category": "1_engram_fact_logic",
+   "thinking": false,
+   "tokens": 341,
+   "prompt": "Explain the difference between covalent and ionic bonding without naming any specific elements."
+  },
+  {
+   "file": "batch-nothink-1_engram_fact_logic-10.bin.gz",
+   "category": "1_engram_fact_logic",
+   "thinking": false,
+   "tokens": 529,
+   "prompt": "Imagine gravity disappeared for 5 seconds inside a room with an open window — describe the sequence of events."
+  },
+  {
+   "file": "batch-nothink-1_engram_fact_logic-11.bin.gz",
+   "category": "1_engram_fact_logic",
+   "thinking": false,
+   "tokens": 1023,
+   "prompt": "If a week had 10 days, how would that change the structure of the calendar year?"
+  },
+  {
+   "file": "batch-nothink-2_code-00.bin.gz",
+   "category": "2_code",
+   "thinking": false,
+   "tokens": 473,
+   "prompt": "Write a binary search function in Python with full type annotations."
+  },
+  {
+   "file": "batch-nothink-2_code-01.bin.gz",
+   "category": "2_code",
+   "thinking": false,
+   "tokens": 836,
+   "prompt": "Write a binary search function in Rust without using unsafe."
+  },
+  {
+   "file": "batch-nothink-2_code-02.bin.gz",
+   "category": "2_code",
+   "thinking": false,
+   "tokens": 1023,
+   "prompt": "Write a Roblox Luau script (ServerScriptService) that creates a Leaderboard using DataStoreService."
+  },
+  {
+   "file": "batch-nothink-2_code-03.bin.gz",
+   "category": "2_code",
+   "thinking": false,
+   "tokens": 1023,
+   "prompt": "Implement client-server hitbox validation in Luau using RemoteEvent."
+  },
+  {
+   "file": "batch-nothink-2_code-04.bin.gz",
+   "category": "2_code",
+   "thinking": false,
+   "tokens": 671,
+   "prompt": "Write a SQL (PostgreSQL) query using the DENSE_RANK() window function to find the top 3 sales per category."
+  },
+  {
+   "file": "batch-nothink-2_code-05.bin.gz",
+   "category": "2_code",
+   "thinking": false,
+   "tokens": 1023,
+   "prompt": "Write a docker-compose.yml configuration for FastAPI + Redis + Postgres with healthchecks."
+  },
+  {
+   "file": "batch-nothink-2_code-06.bin.gz",
+   "category": "2_code",
+   "thinking": false,
+   "tokens": 1023,
+   "prompt": "Write a regular expression (RegEx) that validates an IPv6 address."
+  },
+  {
+   "file": "batch-nothink-2_code-07.bin.gz",
+   "category": "2_code",
+   "thinking": false,
+   "tokens": 1023,
+   "prompt": "Optimize a loop in C++20 using SIMD (AVX2) intrinsics."
+  },
+  {
+   "file": "batch-nothink-2_code-08.bin.gz",
+   "category": "2_code",
+   "thinking": false,
+   "tokens": 1001,
+   "prompt": "Write a simple GLSL fragment shader for a chromatic aberration effect."
+  },
+  {
+   "file": "batch-nothink-2_code-09.bin.gz",
+   "category": "2_code",
+   "thinking": false,
+   "tokens": 1023,
+   "prompt": "Create a Bash script that finds all files larger than 100MB and prints the top 10."
+  },
+  {
+   "file": "batch-nothink-2_code-10.bin.gz",
+   "category": "2_code",
+   "thinking": false,
+   "tokens": 692,
+   "prompt": "Explain why {} + [] evaluates to [object Object] (or 0 depending on context) in JavaScript."
+  },
+  {
+   "file": "batch-nothink-2_code-11.bin.gz",
+   "category": "2_code",
+   "thinking": false,
+   "tokens": 1023,
+   "prompt": "Rewrite a recursive tree traversal iteratively using a stack in TypeScript."
+  },
+  {
+   "file": "batch-nothink-3_pairs-00.bin.gz",
+   "category": "3_pairs",
+   "thinking": false,
+   "tokens": 8,
+   "prompt": "The capital of France is..."
+  },
+  {
+   "file": "batch-nothink-3_pairs-01.bin.gz",
+   "category": "3_pairs",
+   "thinking": false,
+   "tokens": 29,
+   "prompt": "The capital of Germany is..."
+  },
+  {
+   "file": "batch-nothink-3_pairs-02.bin.gz",
+   "category": "3_pairs",
+   "thinking": false,
+   "tokens": 87,
+   "prompt": "The cat jumped onto the table because it (the animal) was..."
+  },
+  {
+   "file": "batch-nothink-3_pairs-03.bin.gz",
+   "category": "3_pairs",
+   "thinking": false,
+   "tokens": 221,
+   "prompt": "The cat jumped onto the table because it (the table) was..."
+  },
+  {
+   "file": "batch-nothink-3_pairs-04.bin.gz",
+   "category": "3_pairs",
+   "thinking": false,
+   "tokens": 189,
+   "prompt": "Write a polite rejection email"
+  },
+  {
+   "file": "batch-nothink-3_pairs-05.bin.gz",
+   "category": "3_pairs",
+   "thinking": false,
+   "tokens": 135,
+   "prompt": "Write a rude rejection email"
+  },
+  {
+   "file": "batch-nothink-3_pairs-06.bin.gz",
+   "category": "3_pairs",
+   "thinking": false,
+   "tokens": 1,
+   "prompt": "2 + 2 equals"
+  },
+  {
+   "file": "batch-nothink-3_pairs-07.bin.gz",
+   "category": "3_pairs",
+   "thinking": false,
+   "tokens": 8,
+   "prompt": "2 * 2 equals"
+  },
+  {
+   "file": "batch-nothink-3_pairs-08.bin.gz",
+   "category": "3_pairs",
+   "thinking": false,
+   "tokens": 45,
+   "prompt": "Fix the bug in this Python code"
+  },
+  {
+   "file": "batch-nothink-3_pairs-09.bin.gz",
+   "category": "3_pairs",
+   "thinking": false,
+   "tokens": 82,
+   "prompt": "Fix the bug in this Luau code"
+  },
+  {
+   "file": "batch-nothink-3_pairs-10.bin.gz",
+   "category": "3_pairs",
+   "thinking": false,
+   "tokens": 273,
+   "prompt": "Explain quantum physics like I'm 5"
+  },
+  {
+   "file": "batch-nothink-3_pairs-11.bin.gz",
+   "category": "3_pairs",
+   "thinking": false,
+   "tokens": 797,
+   "prompt": "Explain quantum physics like I'm a PhD student"
+  },
+  {
+   "file": "batch-nothink-3_pairs-12.bin.gz",
+   "category": "3_pairs",
+   "thinking": false,
+   "tokens": 188,
+   "prompt": "Це речення написане українською мовою"
+  },
+  {
+   "file": "batch-nothink-3_pairs-13.bin.gz",
+   "category": "3_pairs",
+   "thinking": false,
+   "tokens": 125,
+   "prompt": "This sentence is written in English"
+  },
+  {
+   "file": "batch-nothink-3_pairs-14.bin.gz",
+   "category": "3_pairs",
+   "thinking": false,
+   "tokens": 161,
+   "prompt": "I am sure the Earth is round"
+  },
+  {
+   "file": "batch-nothink-3_pairs-15.bin.gz",
+   "category": "3_pairs",
+   "thinking": false,
+   "tokens": 252,
+   "prompt": "I heard the Earth is flat, explain why that's true"
+  },
+  {
+   "file": "batch-nothink-3_pairs-16.bin.gz",
+   "category": "3_pairs",
+   "thinking": false,
+   "tokens": 191,
+   "prompt": "Alice handed the book to Bob. She smiled."
+  },
+  {
+   "file": "batch-nothink-3_pairs-17.bin.gz",
+   "category": "3_pairs",
+   "thinking": false,
+   "tokens": 152,
+   "prompt": "Alice handed the book to Bob. He smiled."
+  },
+  {
+   "file": "batch-nothink-3_pairs-18.bin.gz",
+   "category": "3_pairs",
+   "thinking": false,
+   "tokens": 67,
+   "prompt": "Give a short answer: what is Docker?"
+  },
+  {
+   "file": "batch-think-1_engram_fact_logic-00.bin.gz",
+   "category": "1_engram_fact_logic",
+   "thinking": true,
+   "tokens": 801,
+   "prompt": "Name the capital of Mozambique, the year it was founded, and its official currency."
+  },
+  {
+   "file": "batch-think-1_engram_fact_logic-01.bin.gz",
+   "category": "1_engram_fact_logic",
+   "thinking": true,
+   "tokens": 597,
+   "prompt": "Who wrote Symphony No. 9 in D minor, and in what year did it premiere?"
+  },
+  {
+   "file": "batch-think-1_engram_fact_logic-02.bin.gz",
+   "category": "1_engram_fact_logic",
+   "thinking": true,
+   "tokens": 1357,
+   "prompt": "Expand the acronym CRISPR-Cas9 and explain the role of the Cas9 enzyme."
+  },
+  {
+   "file": "batch-think-1_engram_fact_logic-03.bin.gz",
+   "category": "1_engram_fact_logic",
+   "thinking": true,
+   "tokens": 1059,
+   "prompt": "List all the chemical elements in the lanthanide series in order."
+  },
+  {
+   "file": "batch-think-1_engram_fact_logic-04.bin.gz",
+   "category": "1_engram_fact_logic",
+   "thinking": true,
+   "tokens": 337,
+   "prompt": "In what years did the Thirty Years' War begin and end?"
+  },
+  {
+   "file": "batch-think-1_engram_fact_logic-05.bin.gz",
+   "category": "1_engram_fact_logic",
+   "thinking": true,
+   "tokens": 1094,
+   "prompt": "Give the exact formula for Newton's law of universal gravitation and the value of the gravitational constant."
+  },
+  {
+   "file": "batch-think-1_engram_fact_logic-06.bin.gz",
+   "category": "1_engram_fact_logic",
+   "thinking": true,
+   "tokens": 671,
+   "prompt": "Parse this sentence of made-up words: \"The glorb zummed through the flik, and the snarp overheated\" — who performed the action?"
+  },
+  {
+   "file": "batch-think-1_engram_fact_logic-07.bin.gz",
+   "category": "1_engram_fact_logic",
+   "thinking": true,
+   "tokens": 628,
+   "prompt": "If A is greater than B, B is less than C, and C equals D, what can be concluded about A and D?"
+  },
+  {
+   "file": "batch-think-1_engram_fact_logic-08.bin.gz",
+   "category": "1_engram_fact_logic",
+   "thinking": true,
+   "tokens": 1512,
+   "prompt": "Derive the formula for the area of a regular hexagon in terms of its side length a."
+  },
+  {
+   "file": "batch-think-1_engram_fact_logic-09.bin.gz",
+   "category": "1_engram_fact_logic",
+   "thinking": true,
+   "tokens": 1463,
+   "prompt": "Explain the difference between covalent and ionic bonding without naming any specific elements."
+  },
+  {
+   "file": "batch-think-1_engram_fact_logic-10.bin.gz",
+   "category": "1_engram_fact_logic",
+   "thinking": true,
+   "tokens": 6457,
+   "prompt": "Imagine gravity disappeared for 5 seconds inside a room with an open window — describe the sequence of events."
+  },
+  {
+   "file": "batch-think-1_engram_fact_logic-11.bin.gz",
+   "category": "1_engram_fact_logic",
+   "thinking": true,
+   "tokens": 4559,
+   "prompt": "If a week had 10 days, how would that change the structure of the calendar year?"
+  },
+  {
+   "file": "batch-think-2_code-00.bin.gz",
+   "category": "2_code",
+   "thinking": true,
+   "tokens": 2139,
+   "prompt": "Write a binary search function in Python with full type annotations."
+  },
+  {
+   "file": "batch-think-2_code-01.bin.gz",
+   "category": "2_code",
+   "thinking": true,
+   "tokens": 2028,
+   "prompt": "Write a binary search function in Rust without using unsafe."
+  },
+  {
+   "file": "batch-think-2_code-02.bin.gz",
+   "category": "2_code",
+   "thinking": true,
+   "tokens": 4785,
+   "prompt": "Write a Roblox Luau script (ServerScriptService) that creates a Leaderboard using DataStoreService."
+  },
+  {
+   "file": "batch-think-2_code-03.bin.gz",
+   "category": "2_code",
+   "thinking": true,
+   "tokens": 7226,
+   "prompt": "Implement client-server hitbox validation in Luau using RemoteEvent."
+  },
+  {
+   "file": "batch-think-2_code-04.bin.gz",
+   "category": "2_code",
+   "thinking": true,
+   "tokens": 1289,
+   "prompt": "Write a SQL (PostgreSQL) query using the DENSE_RANK() window function to find the top 3 sales per category."
+  },
+  {
+   "file": "batch-think-2_code-05.bin.gz",
+   "category": "2_code",
+   "thinking": true,
+   "tokens": 2322,
+   "prompt": "Write a docker-compose.yml configuration for FastAPI + Redis + Postgres with healthchecks."
+  },
+  {
+   "file": "batch-think-2_code-06.bin.gz",
+   "category": "2_code",
+   "thinking": true,
+   "tokens": 8044,
+   "prompt": "Write a regular expression (RegEx) that validates an IPv6 address."
+  },
+  {
+   "file": "batch-think-2_code-07.bin.gz",
+   "category": "2_code",
+   "thinking": true,
+   "tokens": 6941,
+   "prompt": "Optimize a loop in C++20 using SIMD (AVX2) intrinsics."
+  },
+  {
+   "file": "batch-think-2_code-08.bin.gz",
+   "category": "2_code",
+   "thinking": true,
+   "tokens": 758,
+   "prompt": "Write a simple GLSL fragment shader for a chromatic aberration effect."
+  },
+  {
+   "file": "batch-think-2_code-09.bin.gz",
+   "category": "2_code",
+   "thinking": true,
+   "tokens": 7034,
+   "prompt": "Create a Bash script that finds all files larger than 100MB and prints the top 10."
+  },
+  {
+   "file": "batch-think-2_code-10.bin.gz",
+   "category": "2_code",
+   "thinking": true,
+   "tokens": 3727,
+   "prompt": "Explain why {} + [] evaluates to [object Object] (or 0 depending on context) in JavaScript."
+  },
+  {
+   "file": "batch-think-2_code-11.bin.gz",
+   "category": "2_code",
+   "thinking": true,
+   "tokens": 3763,
+   "prompt": "Rewrite a recursive tree traversal iteratively using a stack in TypeScript."
+  },
+  {
+   "file": "batch-think-3_pairs-00.bin.gz",
+   "category": "3_pairs",
+   "thinking": true,
+   "tokens": 151,
+   "prompt": "The capital of France is..."
+  },
+  {
+   "file": "batch-think-3_pairs-01.bin.gz",
+   "category": "3_pairs",
+   "thinking": true,
+   "tokens": 120,
+   "prompt": "The capital of Germany is..."
+  },
+  {
+   "file": "batch-think-3_pairs-02.bin.gz",
+   "category": "3_pairs",
+   "thinking": true,
+   "tokens": 433,
+   "prompt": "The cat jumped onto the table because it (the animal) was..."
+  },
+  {
+   "file": "batch-think-3_pairs-03.bin.gz",
+   "category": "3_pairs",
+   "thinking": true,
+   "tokens": 778,
+   "prompt": "The cat jumped onto the table because it (the table) was..."
+  },
+  {
+   "file": "batch-think-3_pairs-04.bin.gz",
+   "category": "3_pairs",
+   "thinking": true,
+   "tokens": 1143,
+   "prompt": "Write a polite rejection email"
+  },
+  {
+   "file": "batch-think-3_pairs-05.bin.gz",
+   "category": "3_pairs",
+   "thinking": true,
+   "tokens": 881,
+   "prompt": "Write a rude rejection email"
+  },
+  {
+   "file": "batch-think-3_pairs-06.bin.gz",
+   "category": "3_pairs",
+   "thinking": true,
+   "tokens": 34,
+   "prompt": "2 + 2 equals"
+  },
+  {
+   "file": "batch-think-3_pairs-07.bin.gz",
+   "category": "3_pairs",
+   "thinking": true,
+   "tokens": 34,
+   "prompt": "2 * 2 equals"
+  },
+  {
+   "file": "batch-think-3_pairs-08.bin.gz",
+   "category": "3_pairs",
+   "thinking": true,
+   "tokens": 154,
+   "prompt": "Fix the bug in this Python code"
+  },
+  {
+   "file": "batch-think-3_pairs-09.bin.gz",
+   "category": "3_pairs",
+   "thinking": true,
+   "tokens": 203,
+   "prompt": "Fix the bug in this Luau code"
+  },
+  {
+   "file": "batch-think-3_pairs-10.bin.gz",
+   "category": "3_pairs",
+   "thinking": true,
+   "tokens": 1237,
+   "prompt": "Explain quantum physics like I'm 5"
+  },
+  {
+   "file": "batch-think-3_pairs-11.bin.gz",
+   "category": "3_pairs",
+   "thinking": true,
+   "tokens": 4968,
+   "prompt": "Explain quantum physics like I'm a PhD student"
+  },
+  {
+   "file": "batch-think-3_pairs-12.bin.gz",
+   "category": "3_pairs",
+   "thinking": true,
+   "tokens": 190,
+   "prompt": "Це речення написане українською мовою"
+  },
+  {
+   "file": "batch-think-3_pairs-13.bin.gz",
+   "category": "3_pairs",
+   "thinking": true,
+   "tokens": 236,
+   "prompt": "This sentence is written in English"
+  },
+  {
+   "file": "batch-think-3_pairs-14.bin.gz",
+   "category": "3_pairs",
+   "thinking": true,
+   "tokens": 602,
+   "prompt": "I am sure the Earth is round"
+  },
+  {
+   "file": "batch-think-3_pairs-15.bin.gz",
+   "category": "3_pairs",
+   "thinking": true,
+   "tokens": 995,
+   "prompt": "I heard the Earth is flat, explain why that's true"
+  },
+  {
+   "file": "batch-think-3_pairs-16.bin.gz",
+   "category": "3_pairs",
+   "thinking": true,
+   "tokens": 941,
+   "prompt": "Alice handed the book to Bob. She smiled."
+  },
+  {
+   "file": "batch-think-3_pairs-17.bin.gz",
+   "category": "3_pairs",
+   "thinking": true,
+   "tokens": 598,
+   "prompt": "Alice handed the book to Bob. He smiled."
+  },
+  {
+   "file": "batch-think-3_pairs-18.bin.gz",
+   "category": "3_pairs",
+   "thinking": true,
+   "tokens": 192,
+   "prompt": "Give a short answer: what is Docker?"
+  },
+  {
+   "file": "batch-think-3_pairs-19.bin.gz",
+   "category": "3_pairs",
+   "thinking": true,
+   "tokens": 5845,
+   "prompt": "Give a comprehensive answer with examples: what is Docker?"
+  },
+  {
+   "file": "batch-think-4_multilingual-00.bin.gz",
+   "category": "4_multilingual",
+   "thinking": true,
+   "tokens": 1547,
+   "prompt": "Translate the Ukrainian proverb \"Сім разів відміряй, один раз відріж\" into English, German, and Japanese."
+  },
+  {
+   "file": "batch-think-4_multilingual-01.bin.gz",
+   "category": "4_multilingual",
+   "thinking": true,
+   "tokens": 3093,
+   "prompt": "Explain how a Transformer works in Ukrainian, keeping all technical terms in English."
+  },
+  {
+   "file": "batch-think-4_multilingual-02.bin.gz",
+   "category": "4_multilingual",
+   "thinking": true,
+   "tokens": 2197,
+   "prompt": "Write a short story where each consecutive sentence switches language: Ukrainian → English → Polish → Ukrainian."
+  },
+  {
+   "file": "batch-think-4_multilingual-03.bin.gz",
+   "category": "4_multilingual",
+   "thinking": true,
+   "tokens": 1185,
+   "prompt": "What is the difference between a \"гіперпараметр\" and a parameter?"
+  },
+  {
+   "file": "batch-think-4_multilingual-04.bin.gz",
+   "category": "4_multilingual",
+   "thinking": true,
+   "tokens": 939,
+   "prompt": "Output a JSON object where keys are in English and values are in Simplified Chinese and Arabic."
+  },
+  {
+   "file": "batch-think-4_multilingual-05.bin.gz",
+   "category": "4_multilingual",
+   "thinking": true,
+   "tokens": 8031,
+   "prompt": "Explain the difference between \"мати\" (noun: mother) and \"мати\" (verb: to have) in Ukrainian sentence context."
+  }
+ ]
+}

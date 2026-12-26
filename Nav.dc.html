@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quinta Essentia: header</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{text-decoration:none}
+.nl:hover{color:#fff1c2!important}
+.sub:hover{background:#e0b455;color:#1a1306!important}
+</style>
+<style id="qe-mobile">
+html,body{overflow-x:hidden}
+img,canvas,svg{max-width:100%}
+/*qe-tab*/@media (min-width:821px) and (max-width:1100px){header *{white-space:nowrap}header a{padding-left:10px!important;padding-right:10px!important;letter-spacing:.06em!important}header [style*="gap"]{gap:14px!important}header [style*=" 56px"],header[style*=" 56px"]{padding-left:24px!important;padding-right:24px!important}}
+/*qe-w1440*/[style*="width: 1440px"]{width:100%!important;max-width:100%!important}
+@media (max-width:820px){
+ [style*="width: 1440px"]{width:100%!important;max-width:100%!important;overflow:hidden}
+ [style*="grid-template-columns"]{grid-template-columns:1fr!important}
+ [style*="padding"][style*=" 56px"]{padding-left:20px!important;padding-right:20px!important}
+ [style*="font: 400 86px"]{font-size:50px!important}
+ [style*="font: 400 54px"],[style*="font: italic 400 52px"]{font-size:34px!important}
+ [style*="font: 400 46px"]{font-size:30px!important}
+ header [style*="display: flex"]{flex-wrap:wrap;gap:10px 16px!important}
+ [style*="justify-content: space-between"]{flex-wrap:wrap;gap:16px}
+ [style*="width: 760px"],[style*="width: 600px"],[style*="width: 700px"],[style*="width: 860px"],[style*="width: 640px"],[style*="width: 660px"]{max-width:100%!important}
+ [style*="gap: 56px"][style*="align-items: flex-start"]{flex-direction:column!important;gap:28px!important}
+ [style*="flex: 0 0"]{flex:1 1 auto!important;width:100%!important;max-width:100%!important;position:static!important}
+ [style*="width: 388px"]{width:100%!important}
+ [style*="display: flex"][style*="gap: 24px"],[style*="display: flex"][style*="gap: 32px"],[style*="display: flex"][style*="gap: 40px"]{flex-wrap:wrap}
+ [style*="gap: 28px"][style*="align-items: flex-start"]{flex-direction:column!important}
+ [style*="flex: 1 1 0px"]{width:100%!important;flex:none!important}
+ /*qe-foot-nowrap*/[style*="min-height: 36px"]{white-space:nowrap}
+}
+</style>
+</helmet>
+<header style="background:#07080d;border-bottom:1px solid #1d2030;color:#ece6d6">
+  <div style="max-width:1280px;margin:0 auto;padding:14px 56px;display:flex;align-items:center;justify-content:space-between;gap:12px 24px">
+    <a href="Main.dc.html" style="display:flex;align-items:center;gap:14px;color:#ece6d6;min-height:44px">
+      <dc-import name="Potion" tone="#e0b455" h="48" hint-size="48px,48px"></dc-import>
+      <span style="font:400 28px/1 'IM Fell English',Georgia,serif;letter-spacing:.01em">Quinta Essentia</span>
+    </a>
+    <nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+      <sc-for list="{{ links }}" as="l" hint-placeholder-count="3">
+        <a class="nl" href="{{ l.href }}" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font:500 12px/1 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:{{ l.color }};border-bottom:1px solid {{ l.line }}">{{ l.label }}</a>
+      </sc-for>
+      <a class="sub" href="feed.xml" style="display:inline-flex;align-items:center;min-height:40px;margin-left:14px;padding:0 20px;font:500 12px/1 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#f2d796;border:1px solid rgba(217,180,107,.6)">RSS</a>
+    </nav>
+  </div>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":null,"default":"home"},"$preview":{"width":1440,"height":84}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const a = this.props.active || 'home';
+    const defs = [
+      { id: 'home', label: 'Dispatches', href: 'Main.dc.html' },
+      { id: 'article', label: 'Latest dispatch', href: 'D002.dc.html' },
+      { id: 'topics', label: 'The Codex', href: 'Topics.dc.html' }
+    ];
+    return { links: defs.map((d) => ({ label: d.label, href: d.href, color: d.id === a ? '#f2d796' : '#b9b3a2', line: d.id === a ? '#d9b46b' : 'transparent' })) };
+  }
+}
+</script>
+</body>
+</html>

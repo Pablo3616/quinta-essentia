@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Expert Trace · Quinta Essentia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#07080d;color:#ece6d6;font-family:'Newsreader',Georgia,serif}
+a{color:#f2d796;text-decoration:none}a:hover{color:#fff1c2}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+.lb{font:500 12px/1.4 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+.plate{background:#0b0d14;border:1px solid rgba(217,180,107,.3);box-shadow:inset 0 0 0 5px #0b0d14,inset 0 0 0 6px rgba(217,180,107,.14)}
+h2.sec{margin:0;font:400 40px/1.1 'IM Fell English',Georgia,serif}
+p.t{margin:0;max-width:700px;font-size:20px;line-height:1.7;color:#d6d0c0}
+.wrap{max-width:1280px;margin:0 auto;padding:0 56px;box-sizing:border-box}
+.hero>*,.wrap>*{min-width:0}select{max-width:100%}
+.hero{display:grid;grid-template-columns:1fr 420px;gap:56px;align-items:center;padding-top:64px;padding-bottom:72px}
+.tag{color:#e3e7f0;border:1px solid rgba(227,231,240,.5);padding:6px 12px}
+.btn{min-height:44px;padding:8px 18px;border:1px solid rgba(217,180,107,.45);color:#ece6d6;font:400 16px/1.2 'Newsreader',Georgia,serif}
+.btn:hover{border-color:#e0b455;color:#fff1c2}.btn.gold{background:#e5c46b;color:#07080d;border-color:#e5c46b}.btn.gold:hover{background:#f2d796}
+.btn[aria-pressed=true]{background:rgba(229,196,107,.14);border-color:#e5c46b;color:#f2d796}
+.btn:disabled{opacity:.4;cursor:default}
+select,textarea,input[type=number]{background:#07080d;color:#ece6d6;border:1px solid rgba(217,180,107,.3);font:400 17px/1.5 'Newsreader',Georgia,serif;padding:10px 12px;box-sizing:border-box}
+textarea{width:100%;min-height:110px;resize:vertical}
+select:focus,textarea:focus,input:focus{outline:1px solid #e5c46b}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.k{color:#a29c8b}.v{color:#ece6d6}
+.figh{padding:26px 30px 20px;border-bottom:1px solid rgba(217,180,107,.18);display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:center}
+.scroll{overflow-x:auto;padding:20px 30px 10px}
+canvas{display:block}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;padding:6px 30px 24px;color:#b9b3a2;font-size:11px}
+.sw{display:inline-block;width:11px;height:11px;margin-right:7px;vertical-align:-1px}
+#out{padding:22px 30px 28px;font-size:19px;line-height:1.75;color:#d6d0c0;white-space:pre-wrap;word-wrap:break-word;max-height:420px;overflow:auto}
+#out span{cursor:pointer;border-bottom:1px solid transparent}#out span:hover{background:rgba(229,196,107,.12)}
+#out span.sel{background:rgba(229,196,107,.25);color:#fff1c2;border-bottom-color:#e5c46b}
+#out span.r{color:#8b8676;font-style:italic}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(217,180,107,.18)}
+.stat{padding:18px 30px;border-right:1px solid rgba(217,180,107,.12)}.stat:last-child{border-right:0}
+.stat b{display:block;font:400 34px/1.1 'IM Fell English',Georgia,serif;color:#f2d796;margin-top:6px}
+#tip{position:fixed;pointer-events:none;background:#0b0d14;border:1px solid rgba(217,180,107,.5);padding:8px 10px;font:400 12px/1.5 'JetBrains Mono',monospace;color:#ece6d6;display:none;z-index:9}
+.mapg{display:grid;grid-template-columns:minmax(0,1fr) 230px}.mapg>*{min-width:0}
+#topx{border-left:1px solid rgba(217,180,107,.18);padding:20px 22px;max-height:420px;overflow:auto}
+#topl{margin:0;padding:0;list-style:none;font:400 12px/1.5 'JetBrains Mono',monospace}
+#topl li{display:grid;grid-template-columns:26px 1fr auto;gap:6px;padding:4px 6px;cursor:pointer;border-bottom:1px solid rgba(217,180,107,.08)}
+#topl li:hover,#topl li.on{background:rgba(229,196,107,.14);color:#fff1c2}#topl .n{color:#6d6858}#topl .c{color:#f2d796}
+#topl .bar{grid-column:2/4;height:3px;background:#e5c46b;opacity:.6}
+@media(max-width:900px){.mapg{grid-template-columns:1fr}#topx{border-left:0;border-top:1px solid rgba(217,180,107,.18);max-height:320px}}
+#dbl{max-height:460px;overflow:auto}#dbl table{width:100%;border-collapse:collapse;font-size:15px}
+#dbl td,#dbl th{padding:8px 10px;border-bottom:1px solid rgba(217,180,107,.12);text-align:left;vertical-align:top}
+#dbl th{position:sticky;top:0;background:#0b0d14;color:#a29c8b;font:500 11px/1.4 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+#dbl tr.rec{cursor:pointer}#dbl tr.rec:hover{background:rgba(229,196,107,.08)}#dbl tr.on{background:rgba(229,196,107,.18)}
+label.btn,a.btn{box-sizing:border-box}#dbl td:last-child{min-width:200px}@media(max-width:700px){#dbl td:first-child,#dbl th:first-child{display:none}}
+#dbl .m{font:400 12px/1.5 'JetBrains Mono',monospace;color:#a29c8b;white-space:nowrap}
+input[type=search]{background:#07080d;color:#ece6d6;border:1px solid rgba(217,180,107,.3);font:400 17px/1.5 'Newsreader',Georgia,serif;padding:8px 12px;min-width:220px}
+.note{border:1px dashed rgba(217,180,107,.35);padding:16px 20px;font:italic 400 17px/1.6 'Newsreader',Georgia,serif;color:#a29c8b}
+@media (max-width:900px){.wrap{padding:0 18px}.hero{grid-template-columns:1fr;gap:28px;padding-top:28px}h1{font-size:44px!important}.stats{grid-template-columns:1fr 1fr}.figh,.scroll,.legend,#out{padding-left:16px;padding-right:16px}.stat{padding:14px 16px}}
+body.maponly .hero,body.maponly .hidemap,body.maponly #dbh,body.maponly #note{display:none!important}
+body.maponly .wrap{padding-top:28px!important;padding-bottom:40px!important}
+#mpick,#mback{display:none}body.maponly #mpick{display:inline-block;max-width:340px}body.maponly #mback{display:inline-flex;align-items:center}body.maponly #mfull{display:none!important}
+
+body.maponly{overflow:hidden;background:#07080d}
+body.maponly .wrap{max-width:none;padding:0!important}
+body.maponly figure.plate:not(.hidemap){position:fixed;inset:10px;margin:0!important;z-index:5;display:flex;flex-direction:column;background:#0b0d14;padding-bottom:34px;box-sizing:border-box}
+body.maponly .figh{padding:10px 22px;gap:8px 18px;border-bottom:1px solid rgba(217,180,107,.28);background:#0b0d14;justify-content:flex-start}
+body.maponly #figt{color:#ece6d6;margin-right:12px}
+body.maponly #figt small{display:block;font:400 11px/1.4 'JetBrains Mono',monospace;color:#a29c8b;margin-top:4px;letter-spacing:0;text-transform:none}
+body.maponly .btn{min-height:34px;padding:4px 12px;font-size:15px}
+body.maponly #stepr{display:flex}
+#stepr,#btop{display:none}body.maponly #btop{display:inline-flex;align-items:center}
+body.maponly figure>.row{padding:6px 22px 0!important;background:#0b0d14}
+body.maponly .mapg{display:block;flex:1;position:relative;min-height:0}
+body.maponly .mapg .scroll{position:absolute;inset:0;padding:0;overflow:hidden}
+body.maponly #topx{position:absolute;top:12px;right:14px;width:250px;max-height:58%;background:rgba(8,10,16,.9);border:1px solid rgba(217,180,107,.5);box-shadow:0 8px 30px #000a;z-index:3}
+body.maponly #topx.closed{display:none}
+body.maponly .legend{position:absolute;left:22px;bottom:6px;right:22px;display:flex;flex-wrap:wrap;gap:4px 18px;padding:0!important;font-size:11px}
+body.maponly #cap{display:none}
+#stepr input[type=range]{flex:1;min-width:160px;accent-color:#e5c46b}
+@media(max-width:900px){body.maponly .figh{padding:6px 10px;gap:6px 8px}body.maponly #figt{font-size:21px}body.maponly #figt small{display:none}body.maponly .btn{min-height:30px;padding:2px 8px;font-size:13px}
+body.maponly figure>.row{padding:4px 10px 0!important;gap:6px}body.maponly #mpick{max-width:100%;flex:1;min-width:0;font-size:13px}body.maponly .legend{display:none}body.maponly figure.plate:not(.hidemap){padding-bottom:0}
+body.maponly #minc{width:120px!important}body.maponly #topx{width:200px;max-height:45%}body.maponly label.k,body.maponly #minci{display:none}}
+#stepr{flex-wrap:nowrap}#stepr #sslide{flex:1 1 0;min-width:0}#stxt{flex:0 0 400px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:760px){#stepr{flex-wrap:wrap}#stepr #sslide{min-width:120px}#stxt{flex-basis:100%}}
+[hidden]{display:none!important}
+</style></head><body>
+<div class="wrap hero">
+  <div style="display:flex;flex-direction:column;gap:22px;align-items:flex-start">
+    <a href="../Article.dc.html" class="lb" style="color:#b9b3a2;min-height:44px;display:inline-flex;align-items:center">← Dispatch 001</a>
+    <div class="row lb"><span class="tag">Albedo / Instrument</span><span style="color:#a29c8b">Recorded traces</span></div>
+    <h1 style="margin:0;font:400 64px/1.04 'IM Fell English',Georgia,serif;text-wrap:balance">Which experts wake while it answers?</h1>
+    <div style="font:italic 400 28px/1.25 'IM Fell English',Georgia,serif;color:#f2d796">A recorded routing trace, token by token</div>
+    <p style="margin:0;font-size:19px;line-height:1.55;color:#b9b3a2;max-width:580px">Pick one of 49 recorded answers of Qwen4 35B A3B. Each generated token lights the experts that read it, layer by layer, and each cell tells you where that expert's weights came from: RAM cache, a low-quant copy or a fresh read from disk. Up to 300 tokens per answer.</p>
+  </div>
+  <div class="plate" style="padding:24px;display:flex;flex-direction:column;gap:14px"><div class="lb" style="color:#d9b46b">What 93 recorded answers show</div><ul style="margin:0;padding-left:20px;font-size:17px;line-height:1.55;color:#d6d0c0"><li>Every token wakes 8 of 256 experts in each of 40 layers.</li><li>The busiest 64 experts of a layer take 57% of its calls; only 26 of 10,240 were never used.</li><li>Code and facts barely share experts (correlation 0.07).</li><li>Some experts are specialists: layer 20 expert 95 serves 21% of code tokens and no other.</li><li>A 7 GB RAM cache of recently used experts would serve 91% of calls (simulation).</li></ul><a href="../api/prompts.txt" style="color:#f2d796;min-height:44px;display:inline-flex;align-items:center">Text data: every measured prompt and its experts →</a><a href="https://quinta-api.pages.dev/" style="color:#f2d796;min-height:44px;display:inline-flex;align-items:center">API: ask for a prompt, get its experts →</a></div>
+  <div class="plate" hidden style="padding:24px;display:flex;flex-direction:column;gap:14px">
+    <div class="lb" style="color:#d9b46b">Model</div>
+    <select id="prof" aria-label="Model profile"></select>
+    <div id="pinfo" style="font-size:16px;line-height:1.6;color:#b9b3a2"></div>
+    <div class="row"><button class="btn" id="bStart">Start</button><button class="btn" id="bStop">Stop</button><span id="pstat" class="lb" style="font-size:11px;color:#a29c8b"></span></div>
+  </div>
+</div>
+<div style="border-top:1px solid #1d2030;background:#0a0c13">
+<div class="wrap" style="padding-top:56px;padding-bottom:96px;display:flex;flex-direction:column;gap:36px">
+  <h2 hidden class="sec hidemap">Ask</h2>
+  <div hidden class="plate hidemap" style="padding:24px;display:flex;flex-direction:column;gap:14px">
+    <textarea id="q" placeholder="Write a prompt…">Explain in three sentences why the sky is blue.</textarea>
+    <div class="row">
+      <label class="lb k" style="font-size:11px">Max tokens <input id="mt" type="number" value="160" min="1" max="4096" style="width:96px;margin-left:8px"></label>
+      <button class="btn" id="bThink" aria-pressed="false">Thinking off</button>
+      <button class="btn gold" id="bSend">Send</button>
+      <span id="sstat" class="lb" style="font-size:11px;color:#a29c8b"></span>
+    </div>
+  </div>
+
+  <figure class="plate" style="margin:0">
+    <div class="figh"><div class="lb" id="figt">Fig. 1 / Routing map · layers × experts</div>
+      <div class="row"><select id="mpick" aria-label="Saved trace"></select><a class="btn" id="mfull" href="?map" target="_blank" style="display:inline-flex;align-items:center">Map only ↗</a><a class="btn" id="mback" href="./">← Full page</a></div>
+      <div class="row"><button class="btn" id="btop" aria-pressed="true">Notable cities</button></div>
+      <div class="row" id="modes"><button class="btn" data-m="token" aria-pressed="true">This token</button><button class="btn" data-m="heat" aria-pressed="false">Heat</button><button class="btn" data-m="where" aria-pressed="false">Where it lives</button><button class="btn" id="bPrompt" aria-pressed="false">Include prompt</button></div></div>
+    <div class="row" style="padding:16px 30px 0"><label class="lb k" for="minc" style="font-size:11px">Hide experts called fewer than</label>
+      <input type="range" id="minc" min="1" max="50" value="1" style="width:220px;accent-color:#e5c46b"><b id="mincv" style="font:400 24px/1 'IM Fell English',Georgia,serif;color:#f2d796;min-width:30px">1</b><span class="lb k" style="font-size:11px">times</span>
+      <span id="minci" class="lb" style="font-size:11px;color:#a29c8b"></span></div>
+    <div class="row" id="stepr"><button class="btn" id="sprev" aria-label="Previous token">◀</button><input type="range" id="sslide" min="0" max="0" value="0" aria-label="Token"><button class="btn" id="snext" aria-label="Next token">▶</button><span id="stxt" class="lb" style="font-size:11px;color:#a29c8b"></span></div>
+    <div class="row" style="padding:8px 30px;gap:8px 14px"><span class="lb" style="font-size:11px;color:#e5c46b">Best viewed on a computer: the model is large (40 layers × 256 experts), too dense for a phone screen.</span><button class="btn" id="xjson">Export JSON</button><button class="btn" id="xpng">Export PNG</button></div>
+    <div class="mapg"><div class="scroll"><canvas id="map" width="10" height="10" aria-label="Expert activation map"></canvas></div>
+      <aside id="topx"><div class="lb k" style="font-size:11px;margin-bottom:8px">Top experts · this prompt</div><ol id="topl"></ol></aside></div>
+    <div class="legend lb" id="leg"></div>
+    <figcaption id="cap" style="padding:0 30px 24px;font:italic 400 16px/1.5 'Newsreader',Georgia,serif;color:#a29c8b"></figcaption>
+  </figure>
+
+  <figure class="plate hidemap" style="margin:0">
+    <div class="figh"><div class="lb">Fig. 1b / Coverage · how few experts carry the calls</div><span id="covs" class="lb" style="font-size:11px;color:#a29c8b"></span></div>
+    <div class="scroll"><canvas id="cov" width="10" height="260" aria-label="Share of expert calls covered by the top K experts"></canvas></div>
+    <figcaption id="covc" style="padding:0 30px 24px;font:italic 400 16px/1.5 'Newsreader',Georgia,serif;color:#a29c8b"></figcaption>
+  </figure>
+
+  <figure class="plate hidemap" style="margin:0">
+    <div class="figh"><div class="lb">Fig. 2 / Answer · click a token</div><span id="tsel" class="lb" style="font-size:11px;color:#a29c8b"></span></div>
+    <div id="out"></div>
+    <div class="scroll" style="padding-top:0"><canvas id="tl" width="10" height="70" aria-label="Per-token source of experts"></canvas></div>
+    <div class="stats">
+      <div class="stat"><span class="lb k">Tokens</span><b id="sTok">0</b></div>
+      <div class="stat"><span class="lb k">Speed</span><b id="sSpd">–</b></div>
+      <div class="stat"><span class="lb k">Experts touched</span><b id="sUni">–</b></div>
+      <div class="stat"><span class="lb k">Disk reads</span><b id="sDisk">–</b></div>
+    </div>
+  </figure>
+  <div class="note" id="note"></div>
+
+  <h2 class="sec" id="dbh">Database</h2>
+  <figure class="plate hidemap" style="margin:0">
+    <div class="figh"><div class="lb">Fig. 3 / Recorded answers · click a row to replay it above</div>
+      <div class="row"><input type="search" id="dbq" placeholder="Search prompts…" aria-label="Search prompts">
+        <select id="dbs" aria-label="Filter"></select>
+        <label hidden class="btn">Upload file<input type="file" id="dbf" accept=".json,.gz,application/json,application/gzip" style="display:none"></label>
+        <button hidden class="btn" id="dbr">Refresh</button></div></div>
+    <div id="dbl" style="padding:0 30px"></div>
+    <div class="row" style="padding:14px 30px 22px"><span id="dbstat" class="lb" style="font-size:11px;color:#a29c8b"></span><span style="flex:1"></span>
+      <a hidden class="btn" id="dbdl" style="display:none;align-items:center">Download</a><button hidden class="btn" id="dbdel" style="display:none">Delete</button></div>
+  </figure>
+</div></div>
+<div id="tip"></div>
+<script>
+const $=s=>document.querySelector(s);
+const TIERS={R:['RAM cache','#d9b46b'],q:['RAM · low-quant','#9c7a3c'],P:['RAM · page cache','#8fa3c7'],D:['{S} read','#e0603a'],Q:['{S} read · low-quant','#c0408a'],d:['{S} page fault','#ff8a5c'],V:['VRAM / GPU (not traced)','#6fc3a8'],G:['Served (tier not recorded)','#e8e2cf']};
+const DISK=new Set(['D','Q','d']);
+let minC=1,hiX=-1,P=[],cur=null,storage='disk',mode='token',think=false,inclPrompt=false;
+let S; reset();
+function reset(){hiX=-1;S={graphs:[],tok:[],nL:0,nE:0,heat:null,where:null,sel:-1,follow:true,timings:null,prompt:[]};}
+function tierName(t){return TIERS[t][0].replace('{S}',storage)}
+async function loadP(){P=await (await fetch('api/profiles')).json();const v=$('#prof').value;$('#prof').innerHTML=P.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');if(v)$('#prof').value=v;showP();}
+function showP(){cur=P.find(p=>p.id==$('#prof').value)||P[0];if(!cur)return;storage=cur.storage;
+ $('#pinfo').innerHTML=`<span class="k">Status</span> <span class="v">${cur.up?'running':'stopped'}</span><br><span class="k">Weights on</span> <span class="v">${cur.storage} · ${cur.file_gb} GB</span><br><span class="k">Expert RAM cache</span> <span class="v">${(cur.ram_cache_mb/1024).toFixed(1)} GB</span> · <span class="k">VRAM</span> <span class="v">${cur.vram_mb?cur.vram_mb+' MB':'none'}</span><br><span class="k">Free RAM</span> <span class="v">${(cur.mem_avail_mb/1024).toFixed(1)} GB</span>`;
+ $('#note').textContent=cur.notes+' The server stops itself after 10 idle minutes.';legend();}
+$('#prof').onchange=showP;
+async function act(a){$('#pstat').textContent=a=='start'?'loading… (up to 3 min)':'stopping…';$('#bStart').disabled=$('#bStop').disabled=true;
+ try{const r=await (await fetch('api/'+a,{method:'POST',body:JSON.stringify({profile:cur.id})})).json();$('#pstat').textContent=r.msg||r.err;}catch(e){$('#pstat').textContent=String(e)}
+ $('#bStart').disabled=$('#bStop').disabled=false;loadP();}
+$('#bStart').onclick=()=>act('start');$('#bStop').onclick=()=>act('stop');
+$('#bThink').onclick=()=>{think=!think;$('#bThink').setAttribute('aria-pressed',think);$('#bThink').textContent=think?'Thinking on':'Thinking off'};
+$('#minc').oninput=e=>{minC=+e.target.value;$('#mincv').textContent=minC;sched()};
+$('#bPrompt').onclick=()=>{inclPrompt=!inclPrompt;$('#bPrompt').setAttribute('aria-pressed',inclPrompt);rebuild();draw()};
+document.querySelectorAll('#modes [data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('#modes [data-m]').forEach(x=>x.setAttribute('aria-pressed',x==b));draw()});
+function legend(){$('#leg').innerHTML=Object.keys(TIERS).map(t=>`<span><i class="sw" style="background:${TIERS[t][1]}"></i>${tierName(t)}</span>`).join('')+'<span><i class="sw" style="background:#1d2030"></i>not used</span>';}
+function grow(g){let L=0;for(const k in g.L)L=Math.max(L,+k+1);if(L>S.nL||g.ne>S.nE){S.nL=Math.max(S.nL,L);S.nE=Math.max(S.nE,g.ne);rebuild();}}
+function rebuild(){const n=S.nL*S.nE;S.heat=new Float32Array(n);S.where=new Array(n).fill(null);for(const g of S.graphs)if(g.n==1||inclPrompt)acc(g);}
+function acc(g){for(const k in g.L)for(const [e,c,t] of g.L[k]){const i=+k*S.nE+e;S.heat[i]+=c;S.where[i]=t;}}
+function decodes(){return S.graphs.filter(g=>g.n==1)}
+function onGraph(g){S.graphs.push(g);grow(g);if(g.n==1||inclPrompt)acc(g);}
+function onTok(o){const out=$('#out');const sp=document.createElement('span');sp.textContent=o.s;if(o.r)sp.className='r';const i=S.tok.length;sp.onclick=()=>{S.follow=false;sel(i)};S.tok.push({s:o.s,r:o.r,el:sp});out.appendChild(sp);if(S.follow){sel(i);out.scrollTop=out.scrollHeight;}}
+function sel(i){if(S.sel>=0&&S.tok[S.sel])S.tok[S.sel].el.classList.remove('sel');S.sel=i;if(S.tok[i])S.tok[i].el.classList.add('sel');
+ const g=decodes()[i];$('#tsel').textContent=S.tok[i]?`token ${i+1} · “${S.tok[i].s.replace(/\s+/g,' ').slice(0,24)}”`+(g?'':' · no trace yet'):'';draw();}
+function tokGraph(){const d=decodes();return S.sel>=0?d[S.sel]:d[d.length-1]}
+const MAP=$('#map'),TL=$('#tl');let cw=4,ch=9,padL=34,padT=0;
+function draw(){drawMap();drawCov();drawTL();stats();}
+function drawMap(){if(document.body.classList.contains('maponly'))return drawWorld();const nL=S.nL||40,nE=S.nE||256;const avail=Math.max(320,MAP.parentElement.clientWidth-60);cw=Math.max(3,Math.floor((avail-padL)/nE));ch=Math.max(6,Math.min(12,Math.round(cw*2)));
+ MAP.width=padL+nE*cw;MAP.height=nL*ch+22;const c=MAP.getContext('2d');c.fillStyle='#0b0d14';c.fillRect(0,0,MAP.width,MAP.height);
+ c.font='10px JetBrains Mono';c.fillStyle='#6d6858';for(let L=0;L<nL;L+=5)c.fillText(L,4,L*ch+ch+1);for(let e=0;e<nE;e+=32)c.fillText(e,padL+e*cw,nL*ch+15);
+ let mx=0;if(S.heat)for(const v of S.heat)mx=Math.max(mx,v);const tg=tokGraph();const lg=Math.log1p(mx||1);const ok=i=>!S.heat||S.heat[i]>=minC;
+ for(let L=0;L<nL;L++)for(let e=0;e<nE;e++){const i=L*nE+e;let col='#1d2030';if(!ok(i)){c.fillStyle=col;c.fillRect(padL+e*cw,L*ch,cw-1,ch-1);continue;}
+  if(S.heat&&mode=='heat'&&S.heat[i]>0){const a=Math.log1p(S.heat[i])/lg;col=`rgba(229,196,107,${(0.15+0.85*a).toFixed(3)})`;}
+  else if(S.heat&&mode=='where'&&S.where[i])col=TIERS[S.where[i]]?TIERS[S.where[i]][1]:'#777';
+  else if(S.heat&&mode=='token'&&S.heat[i]>0){const a=Math.log1p(S.heat[i])/lg;col=`rgba(229,196,107,${(0.04+0.16*a).toFixed(3)})`;}
+  c.fillStyle=col;c.fillRect(padL+e*cw,L*ch,cw-1,ch-1);}
+ if(S.nL&&mode=='where'){const d=decodes();if(d.length){const seen=new Set();for(const g of d)for(const k in g.L)seen.add(+k);c.fillStyle='rgba(111,195,168,.35)';for(let L=0;L<nL;L++)if(!seen.has(L))c.fillRect(padL,L*ch,nE*cw,ch-1);}}
+ if(mode=='token'&&tg){for(const k in tg.L)for(const [e,cn,t] of tg.L[k]){if(!ok(+k*nE+e))continue;c.fillStyle=TIERS[t]?TIERS[t][1]:'#fff';c.fillRect(padL+e*cw,+k*ch,cw-1,ch-1);}}
+ if(hiX>=0&&hiX<nL*nE){c.strokeStyle='#fff1c2';c.lineWidth=2;c.strokeRect(padL+(hiX%nE)*cw-2,Math.floor(hiX/nE)*ch-2,cw+3,ch+3);}topList(nE);
+ const n=decodes().length;$('#cap').textContent=mode=='token'?'Coloured cells: experts that processed the selected token, by where their weights came from. Faint gold: everything used so far.':mode=='heat'?`Brightness: how often each expert fired across ${n} generated tokens${inclPrompt?' and the prompt':''} (log scale).`:'Each cell: where the expert was served from the last time it fired. Teal rows: layers with no CPU trace (offloaded to GPU).';}
+function topList(nE){if(!S.heat){$('#topl').innerHTML='';$('#minci').textContent='';return}let tot=0,pass=0,used=0;const ix=[];for(let i=0;i<S.heat.length;i++){const v=S.heat[i];if(v>0){used++;tot+=v;if(v>=minC){pass++;ix.push(i)}}}
+ ix.sort((a,b)=>S.heat[b]-S.heat[a]);const top=ix.slice(0,40),mx=top.length?S.heat[top[0]]:1,nt=Math.max(1,decodes().length+(inclPrompt?S.graphs.filter(g=>g.n>1).reduce((a,g)=>a+g.n,0):0));
+ $('#minci').textContent=`${pass} of ${used} used experts shown`;
+ $('#topl').innerHTML=top.map((i,r)=>`<li data-i="${i}" class="${i==hiX?'on':''}" title="fired for ${(100*S.heat[i]/nt).toFixed(0)}% of tokens"><span class="n">${r+1}</span><span>L${Math.floor(i/nE)} · E${i%nE}</span><span class="c">${S.heat[i]}</span><span class="bar" style="width:${(100*S.heat[i]/mx).toFixed(0)}%"></span></li>`).join('')||'<li><span></span><span class="k">nothing above the cut</span></li>';
+ for(const li of $('#topl').querySelectorAll('li[data-i]'))li.onclick=()=>{hiX=hiX==+li.dataset.i?-1:+li.dataset.i;sched()};}
+function drawCov(){const C=$('#cov'),W=Math.max(300,C.parentElement.clientWidth-60),H=260;C.width=W;C.height=H;const c=C.getContext('2d');c.fillStyle='#0b0d14';c.fillRect(0,0,W,H);
+ const v=S.heat?[...S.heat].filter(x=>x>0).sort((a,b)=>b-a):[];const all=(S.nL||40)*(S.nE||256);const L=48,R=16,T=14,B=34,pw=W-L-R,ph=H-T-B;
+ c.font='10px JetBrains Mono';c.fillStyle='#6d6858';c.strokeStyle='#1d2030';c.lineWidth=1;
+ for(const y of [0,25,50,75,100]){const yy=T+ph*(1-y/100);c.beginPath();c.moveTo(L,yy);c.lineTo(L+pw,yy);c.stroke();c.fillText(y+'%',8,yy+3);}
+ for(const x of [0,10,20,30,40,50,60,70,80,90,100]){const xx=L+pw*x/100;c.fillText(x+'%',xx-8,H-B+16);}
+ c.fillText('share of all experts (layers × experts), most-used first',L,H-4);
+ if(!v.length){$('#covs').textContent='';$('#covc').textContent='Ask something or open a saved record to see the curve.';return}
+ const tot=v.reduce((a,b)=>a+b,0);let acc=0;const cum=v.map(x=>acc+=x);
+ c.strokeStyle='#e5c46b';c.lineWidth=2;c.beginPath();c.moveTo(L,T+ph);cum.forEach((y,k)=>c.lineTo(L+pw*(k+1)/all,T+ph*(1-y/tot)));c.lineTo(L+pw,T);c.stroke();
+ const marks=[50,80,90,95,99].map(p=>{const k=cum.findIndex(y=>y>=tot*p/100)+1;return [p,k]});
+ for(const [p,k] of marks){const xx=L+pw*k/all,yy=T+ph*(1-p/100);c.fillStyle='#f2d796';c.beginPath();c.arc(xx,yy,3.5,0,7);c.fill();}
+ c.fillStyle='#ece6d6';marks.forEach(([p,k],j)=>c.fillText(W<600?`${p}% ← ${k} (${(100*k/all).toFixed(1)}%)`:`${p}% of calls ← top ${k} experts (${(100*k/all).toFixed(1)}%)`,W<600?W-R-130:Math.max(L+pw*0.45,W-R-290),T+ph-12-(marks.length-1-j)*15));
+ const uu=v.length;c.strokeStyle='rgba(111,195,168,.6)';c.setLineDash([4,4]);c.beginPath();c.moveTo(L+pw*uu/all,T);c.lineTo(L+pw*uu/all,T+ph);c.stroke();c.setLineDash([]);c.fillStyle='#6fc3a8';c.fillText(`used: ${uu}`,Math.min(L+pw*uu/all+5,W-70),T+ph/2);
+ $('#covs').textContent=`${tot} calls · ${uu} of ${all} experts used`;
+ $('#covc').textContent=`Top ${marks[1][1]} experts (${(100*marks[1][1]/all).toFixed(1)}% of all) carry 80% of the calls in this ${inclPrompt?'prompt + answer':'answer'}; 95% needs ${marks[3][1]}. A steep curve means a small RAM cache of the right experts would cover most reads.`;}
+function drawTL(){const d=decodes();const w=Math.max(4,Math.min(14,Math.floor((TL.parentElement.clientWidth-60)/Math.max(1,d.length))));TL.width=Math.max(TL.parentElement.clientWidth-60,d.length*w);TL.height=70;const c=TL.getContext('2d');c.fillStyle='#0b0d14';c.fillRect(0,0,TL.width,70);
+ const order=['V','P','q','R','d','Q','D'];d.forEach((g,i)=>{const cnt={};let tot=0;for(const k in g.L)for(const x of g.L[k]){cnt[x[2]]=(cnt[x[2]]||0)+1;tot++}let y=66;for(const t of order){if(!cnt[t])continue;const h=60*cnt[t]/tot;c.fillStyle=TIERS[t][1];c.fillRect(i*w,y-h,w-1,h);y-=h;}if(i==S.sel){c.strokeStyle='#fff1c2';c.strokeRect(i*w+.5,4.5,w-2,62)}});}
+TL.onclick=ev=>{const d=decodes();const w=TL.width/Math.max(1,d.length);const i=Math.floor(ev.offsetX/Math.max(w,1));const wv=Math.max(4,Math.min(14,Math.floor((TL.parentElement.clientWidth-60)/Math.max(1,d.length))));const j=Math.floor(ev.offsetX/wv);if(j<S.tok.length){S.follow=false;sel(j)}};
+function stats(){const d=decodes();$('#sTok').textContent=S.tok.length;let disk=0,act=0;for(const g of d)for(const k in g.L)for(const x of g.L[k]){act++;if(DISK.has(x[2]))disk++}
+ let uni=0;if(S.heat){for(let i=0;i<S.heat.length;i++)if(S.heat[i]>0)uni++;}$('#sUni').textContent=S.heat&&S.heat.length?`${(100*uni/S.heat.length).toFixed(1)}%`:'–';
+ $('#sDisk').textContent=act?`${(100*disk/act).toFixed(0)}%`:'–';if(S.timings)$('#sSpd').textContent=S.timings.predicted_per_second?S.timings.predicted_per_second.toFixed(2)+' t/s':'–';}
+MAP.onmousemove=ev=>{const e=Math.floor((ev.offsetX-padL)/cw),L=Math.floor((ev.offsetY-padT)/ch);const tip=$('#tip');if(e<0||e>=S.nE||L<0||L>=S.nL){tip.style.display='none';return}
+ const i=L*S.nE+e;const tg=tokGraph();let here='';if(tg&&tg.L[L]){const x=tg.L[L].find(x=>x[0]==e);if(x)here=`<br>this token: ${tierName(x[2])}`}
+ tip.innerHTML=`layer ${L} · expert ${e}<br>fired ${S.heat?S.heat[i]:0}×`+(S.where&&S.where[i]?`<br>last from: ${tierName(S.where[i])}`:'')+here;tip.style.display='block';tip.style.left=(ev.clientX+14)+'px';tip.style.top=(ev.clientY+14)+'px'};
+MAP.onmouseleave=()=>$('#tip').style.display='none';
+
+// ===== fantasy world renderer (map-only page) =====
+let TCACHE=null;
+function hs(x,y){const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)}
+function vn(x,y){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
+ return (hs(xi,yi)*(1-u)+hs(xi+1,yi)*u)*(1-v)+(hs(xi,yi+1)*(1-u)+hs(xi+1,yi+1)*u)*v}
+function elev(nx,ny){let a=0,f=1,w=.5,t=0;for(let o=0;o<5;o++){a+=w*vn(nx*3.2*f+11,ny*2.0*f+7);t+=w;w*=.5;f*=2.05}a/=t;
+ const dx=(nx-.5)*1.7,dy=(ny-.5)*1.5;return a+.16-.55*(dx*dx+dy*dy)}
+const BANDS=[[.26,[9,24,35]],[.34,[13,40,56]],[.40,[22,66,84]],[.435,[44,96,108]],[.455,[176,158,104]],[.54,[96,112,64]],[.62,[62,88,54]],[.70,[104,90,58]],[.78,[122,114,98]],[9,[206,202,186]]];
+function terrain(W,H){const k=W+'x'+H;if(TCACHE&&TCACHE.k==k)return TCACHE.c;const s=3,w=Math.ceil(W/s),h=Math.ceil(H/s);
+ const oc=document.createElement('canvas');oc.width=w;oc.height=h;const x=oc.getContext('2d'),im=x.createImageData(w,h);
+ for(let j=0;j<h;j++)for(let i=0;i<w;i++){const nx=i/w,ny=j/h,e=elev(nx,ny);let col=BANDS[BANDS.length-1][1];for(const b of BANDS)if(e<b[0]){col=b[1];break}
+  const sh=(elev(nx+1.2/w,ny+1.2/h)-e)*(e>.455?-9:-2);const m=Math.max(.55,Math.min(1.45,1+sh))*.78;const p=(j*w+i)*4;
+  im.data[p]=Math.min(255,col[0]*m);im.data[p+1]=Math.min(255,col[1]*m);im.data[p+2]=Math.min(255,col[2]*m);im.data[p+3]=255}
+ x.putImageData(im,0,0);TCACHE={k,c:oc};return oc}
+function rose(c,cx,cy,r){c.save();c.translate(cx,cy);c.strokeStyle='rgba(242,215,150,.75)';c.fillStyle='rgba(10,12,19,.75)';c.lineWidth=1.2;
+ c.beginPath();c.arc(0,0,r,0,7);c.fill();c.stroke();c.beginPath();c.arc(0,0,r*.72,0,7);c.stroke();
+ for(let a=0;a<8;a++){const long=a%2==0,L=long?r*1.25:r*.8;c.save();c.rotate(a*Math.PI/4);c.fillStyle=long?'#e5c46b':'rgba(242,215,150,.55)';
+  c.beginPath();c.moveTo(0,-L);c.lineTo(r*.14,-r*.12);c.lineTo(0,0);c.lineTo(-r*.14,-r*.12);c.closePath();c.fill();c.restore()}
+ c.fillStyle='#f2d796';c.font=`italic ${Math.round(r*.5)}px "IM Fell English",serif`;c.textAlign='center';c.fillText('N',0,-r*1.35);c.restore()}
+function heatCol(a){// article Fig.1 gradient: rgb(70,78,110) -> rgb(207,126,85) -> rgb(242,215,150)
+ const A=[70,78,110],B=[207,126,85],C=[242,215,150];let f,t;if(a<.5){f=A;t=B;a*=2}else{f=B;t=C;a=(a-.5)*2}
+ return `rgb(${Math.round(f[0]+(t[0]-f[0])*a)},${Math.round(f[1]+(t[1]-f[1])*a)},${Math.round(f[2]+(t[2]-f[2])*a)})`}
+function drawWorld(){const nL=S.nL||40,nE=S.nE||256,par=MAP.parentElement,W=Math.max(480,par.clientWidth),H=Math.max(320,par.clientHeight);
+ padL=44;padT=34;const padR=24,padB=26;cw=(W-padL-padR)/nE;ch=(H-padT-padB)/nL;MAP.width=W;MAP.height=H;const c=MAP.getContext('2d');
+ c.fillStyle='#0b0d14';c.fillRect(0,0,W,H);
+ c.font='500 11px "JetBrains Mono",monospace';c.fillStyle='#a29c8b';c.textAlign='left';c.fillText('EXPERT →',padL,12);
+ c.textAlign='center';for(let e=0;e<nE;e+=32){c.fillText(e+1,padL+(e+.5)*cw,padT-8);c.fillText(e+1,padL+(e+.5)*cw,H-8)}
+ c.textAlign='right';for(let L=0;L<nL;L+=(ch>13?2:5))c.fillText(L+1,padL-8,padT+(L+.5)*ch+4);
+ const gx=cw>=6?1.5:1,gy=ch>=10?2:1;
+ let mx=0;if(S.heat)for(const v of S.heat)mx=Math.max(mx,v);const lg=Math.log1p(mx||1),ok=i=>S.heat&&S.heat[i]>=minC&&S.heat[i]>0;
+ const rect=(e,L,col)=>{c.fillStyle=col;c.fillRect(padL+e*cw,padT+L*ch,Math.max(1,cw-gx),Math.max(2,ch-gy))};
+ const tg=tokGraph();
+ for(let L=0;L<nL;L++)for(let e=0;e<nE;e++){const i=L*nE+e;let col='#161a27';
+  if(ok(i)){const a=Math.log1p(S.heat[i])/lg;
+   if(mode=='heat')col=heatCol(a);
+   else if(mode=='where')col=S.where[i]&&TIERS[S.where[i]]?TIERS[S.where[i]][1]:'#777';
+   else{col=heatCol(a*.32)}}
+  rect(e,L,col)}
+ if(S.heat&&mode=='where'){const d=decodes();if(d.length){const seen=new Set();for(const g of d)for(const k in g.L)seen.add(+k);c.fillStyle='rgba(111,195,168,.3)';for(let L=0;L<nL;L++)if(!seen.has(L))c.fillRect(padL,padT+L*ch,nE*cw,Math.max(2,ch-gy))}}
+ if(S.heat&&mode=='token'&&tg){for(const k in tg.L)for(const [e,cn,t] of tg.L[k]){if(!ok(+k*nE+e))continue;rect(e,+k,TIERS[t]?TIERS[t][1]:'#fff');
+   c.strokeStyle='#fff';c.lineWidth=1;c.strokeRect(padL+e*cw-.5,padT+(+k)*ch-.5,Math.max(1,cw-gx)+1,Math.max(2,ch-gy)+1)}}
+ if(hiX>=0&&hiX<nL*nE){const e=hiX%nE,L=Math.floor(hiX/nE);c.strokeStyle='#fff';c.lineWidth=2;c.strokeRect(padL+e*cw-4,padT+L*ch-4,cw+6,ch+6)}
+ if(!S.heat){c.fillStyle='#b9b3a2';c.textAlign='center';c.font='italic 20px Newsreader,serif';c.fillText('Choose a saved trace above to draw the map.',W/2,H/2)}
+ topList(nE);
+ const d=decodes(),sl=$('#sslide');sl.max=Math.max(0,d.length-1);sl.value=Math.max(0,S.sel);
+ $('#stxt').textContent=S.tok[S.sel]?`token ${S.sel+1}/${d.length} · “${S.tok[S.sel].s.replace(/\s+/g,' ').slice(0,28)}”`:(d.length?'':'no tokens');
+ const nm=(DBL.find(m=>m.id==dbSel)||{}).model||'';$('#figt').innerHTML=`Fig. 1 / Routing map · layers × experts${nm?`<small>${esc(nm)} · ${nL} layers · ${nE} experts · ${d.length} tokens</small>`:''}`;}
+let raf=0;function sched(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})}
+$('#bSend').onclick=async()=>{if(!cur)return;const q=$('#q').value.trim();if(!q)return;reset();$('#out').textContent='';$('#sSpd').textContent='–';$('#bSend').disabled=true;$('#sstat').textContent='thinking about it…';
+ try{const r=await fetch('api/chat',{method:'POST',body:JSON.stringify({profile:cur.id,messages:[{role:'user',content:q}],max_tokens:+$('#mt').value||160,thinking:think})});
+  if(!r.ok){const j=await r.json().catch(()=>({}));$('#sstat').textContent=j.err||('error '+r.status);$('#bSend').disabled=false;return}
+  const rd=r.body.getReader(),dec=new TextDecoder();let buf='';
+  for(;;){const {value,done}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});const parts=buf.split('\n\n');buf=parts.pop();
+   for(const p of parts){if(!p.startsWith('data: '))continue;const o=JSON.parse(p.slice(6));
+    handleEv(o);sched();}}
+ }catch(e){$('#sstat').textContent=String(e)}
+ $('#bSend').disabled=false;S.follow=true;draw();loadP();dbLoad();};
+function handleEv(o){if(o.k=='g'){onGraph(o);$('#sstat').textContent=o.n>1?`reading prompt (${o.n} tok batch)`:'generating';}
+ else if(o.k=='t')onTok(o);else if(o.k=='u'){if(o.timings)S.timings=o.timings}else if(o.k=='err')$('#sstat').textContent=o.msg;else if(o.k=='end')$('#sstat').textContent='done';}
+let DBL=[],dbSel=null,REC=null;
+function save(href,name){const a=document.createElement('a');a.href=href;a.download=name;a.click()}
+$('#xjson').onclick=()=>{if(!REC)return;const calls={},tokens=[];for(const e of REC.events){if(e.k!='g'||e.n!=1)continue;const t=[];for(let l=0;l<40;l++){const ids=(e.L[l]||[]).map(x=>x[0]);t.push(ids);const c=calls[l]||(calls[l]={});for(const i of ids)c[i]=(c[i]||0)+1}tokens.push(t)}
+ save(URL.createObjectURL(new Blob([JSON.stringify({model:'Qwen4 35B A3B',prompt:REC.meta.prompt,thinking:REC.meta.thinking,note:'Layers and experts count from 0 (the page labels count from 1). Generated tokens only, up to 300 per answer. All tokens: ../api/sequences/index.json',layers:40,experts_per_layer:256,calls_per_layer:calls,tokens})],{type:'application/json'})),'qwen4-trace-'+REC.meta.id+'.json')};
+$('#xpng').onclick=()=>{const c=document.createElement('canvas');c.width=MAP.width;c.height=MAP.height;const x=c.getContext('2d');x.fillStyle='#07080d';x.fillRect(0,0,c.width,c.height);x.drawImage(MAP,0,0);save(c.toDataURL('image/png'),'qwen4-map'+(REC?'-'+REC.meta.id:'')+'.png')};
+const esc=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function dbLabel(m){return m.source=='batch'?m.section:m.source}
+async function dbLoad(){$('#dbstat').textContent='loading…';try{DBL=await (await fetch('data/index.json')).json()}catch(e){$('#dbstat').textContent=String(e);return}
+ const v=$('#dbs').value,opts=[...new Set(DBL.map(dbLabel))].sort();$('#dbs').innerHTML='<option value="">All records</option><option value="T1">Thinking on</option><option value="T0">Thinking off</option>'+opts.map(o=>`<option value="${esc(o)}">${esc(o)}</option>`).join('');$('#dbs').value=v||'';dbShow();}
+function dbShow(){const q=$('#dbq').value.toLowerCase(),f=$('#dbs').value;
+ const L=DBL.filter(m=>(!q||(m.prompt||'').toLowerCase().includes(q)||(m.answer_head||'').toLowerCase().includes(q))&&(!f||(f=='T1'?m.thinking:f=='T0'?!m.thinking:dbLabel(m)==f)));
+ $('#dbstat').textContent=`${L.length} of ${DBL.length} records`;
+ $('#dbl').innerHTML=L.length?'<table><tr><th>When</th><th>Group</th><th>Think</th><th>Tokens</th><th>Prompt</th></tr>'+L.map(m=>`<tr class="rec${m.id==dbSel?' on':''}" data-id="${esc(m.id)}" tabindex="0"><td class="m">${new Date(m.ts*1000).toLocaleString([], {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}</td><td class="m">${esc(dbLabel(m))}${m.idx!=null?' #'+m.idx:''}</td><td class="m">${m.thinking?'on':'off'}</td><td class="m">${m.n_prompt}→${m.n_tok}${m.n_think?' ('+m.n_think+' think)':''}</td><td>${esc((m.prompt||'').slice(-140))}</td></tr>`).join('')+'</table>':'<p class="k" style="padding:20px 0">Nothing saved yet. Every answer from Ask is saved here, and you can upload a trace file.</p>';
+ for(const tr of $('#dbl').querySelectorAll('tr.rec')){tr.onclick=()=>dbOpen(tr.dataset.id);tr.onkeydown=e=>{if(e.key=='Enter')dbOpen(tr.dataset.id)}}}
+async function dbOpen(id,quiet){dbSel=id;dbShow();$('#dbstat').textContent='opening…';let d;try{const r=await fetch('data/'+encodeURIComponent(id)+'.json.gz');if(!r.ok)throw new Error(r.status);d=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json()}catch(e){$('#dbstat').textContent=String(e);return}
+ reset();$('#out').textContent='';$('#sSpd').textContent='–';$('#q').value=d.meta.prompt||'';S.follow=false;
+ REC=d;for(const o of d.events)handleEv(o);$('#sstat').textContent=`replaying saved record · ${d.meta.model||''}`;S.follow=true;if(S.tok.length)sel(S.tok.length-1);
+ $('#dbdl').href='api/db/'+encodeURIComponent(id)+'?dl=1';$('#dbdl').style.display='inline-flex';$('#dbdel').style.display='';$('#dbstat').textContent='opened '+id;draw();if(!quiet)MAP.scrollIntoView({behavior:'smooth',block:'center'});}
+$('#dbq').oninput=dbShow;$('#dbs').onchange=dbShow;$('#dbr').onclick=dbLoad;
+$('#dbf').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('#dbstat').textContent='uploading…';const r=await fetch('api/db/upload',{method:'POST',body:await f.arrayBuffer()});const j=await r.json().catch(()=>({}));e.target.value='';
+ if(!r.ok){$('#dbstat').textContent='upload failed: '+(j.err||r.status);return}await dbLoad();dbOpen(j.id);};
+$('#dbdel').onclick=async()=>{if(!dbSel||!confirm('Delete this saved trace?'))return;await fetch('api/db/delete',{method:'POST',body:JSON.stringify({id:dbSel})});dbSel=null;$('#dbdl').style.display='none';$('#dbdel').style.display='none';dbLoad();};
+if(location.search=='?map')document.body.classList.add('maponly');
+const _dbShow=dbShow;dbShow=function(){_dbShow();const s=$('#mpick');s.innerHTML='<option value="">Choose saved trace…</option>'+DBL.map(m=>`<option value="${esc(m.id)}"${m.id==dbSel?' selected':''}>${new Date(m.ts*1000).toLocaleString([],{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})} · ${esc((m.prompt||'').slice(-60))}</option>`).join('')};
+if(innerWidth<900){$('#topx').classList.add('closed');$('#btop').setAttribute('aria-pressed',false)}
+$('#btop').onclick=()=>{const t=$('#topx');t.classList.toggle('closed');$('#btop').setAttribute('aria-pressed',!t.classList.contains('closed'))};
+$('#sslide').oninput=e=>{S.follow=false;sel(+e.target.value)};$('#sprev').onclick=()=>{S.follow=false;sel(Math.max(0,S.sel-1))};$('#snext').onclick=()=>{S.follow=false;sel(Math.min(S.tok.length-1,S.sel+1))};
+$('#mpick').onchange=e=>{if(e.target.value)dbOpen(e.target.value)};
+dbLoad().then(()=>{const f=DBL.find(m=>m.section=='2_code')||DBL[0];if(f)dbOpen(f.id,true)});
+addEventListener('resize',sched);
+storage='NVMe';legend();$('#note').textContent='Recorded on a laptop with Ryzen 5 7520U: Qwen4 35B A3B, expert weights streamed from NVMe with a 7 GB RAM cache.';draw();
+</script></body></html>

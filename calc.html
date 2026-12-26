@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RAM and SSD calculator · Quinta Essentia</title>
+<style>body{margin:0;padding:20px;background:#0b0d14;color:#ece6d6;font:17px/1.5 Georgia,serif}label{display:block;margin-top:8px}input{width:100%;height:32px;accent-color:#d9b46b}b{font:500 17px monospace;color:#f2d796}.o{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}.o div{border:1px solid rgba(217,180,107,.28);padding:10px 12px}.o b{display:block;font-size:24px}small{color:#a29c8b;display:block}</style></head><body>
+<label for="r">RAM for the expert cache: <b id="rv"></b></label><input id="r" type="range" min="0" max="22" step="0.5" value="7">
+<label for="s">SSD read speed: <b id="sv"></b></label><input id="s" type="range" min="0.2" max="7" step="0.1" value="2">
+<div class="o" aria-live="polite"><div>Served from RAM<b id="h"></b></div><div>Read from disk per token<b id="m"></b></div><div>Disk time per token<b id="t"></b></div><div>I/O ceiling<b id="c"></b></div></div>
+<small>Estimate from a cache simulation: Qwen4 35B A3B, Q4 expert weights, least recently used, generated tokens only. The ceiling counts disk reading alone, not compute, so real speed is lower.</small>
+<script>
+const P=[[0,0],[1,.436],[2,.631],[4,.798],[7,.912],[10,.96],[14,.987],[20,.999],[22,1]];
+function run(){const gb=+r.value,sp=+s.value,i=Math.max(1,P.findIndex(p=>p[0]>=gb)),[a,x]=P[i-1],[b,y]=P[i],hit=x+(y-x)*(gb-a)/(b-a),mb=(1-hit)*686,sec=mb/1000/sp;
+rv.textContent=gb+" GB";sv.textContent=sp.toFixed(1)+" GB/s";h.textContent=(100*hit).toFixed(1)+"%";m.textContent=mb.toFixed(0)+" MB";t.textContent=(1000*sec).toFixed(0)+" ms";c.textContent=mb<.5?"no disk limit":(1/sec).toFixed(1)+" tok/s";}
+r.oninput=s.oninput=run;run();
+function fit(){if(frameElement){frameElement.style.height="0";frameElement.style.height=document.documentElement.scrollHeight+2+"px"}}
+addEventListener("resize",()=>{if(innerWidth!==fit.w){fit.w=innerWidth;fit()}});addEventListener("load",fit);
+</script></body></html>

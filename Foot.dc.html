@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quinta Essentia: footer</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{text-decoration:none;color:#b9b3a2}a:hover{color:#f2d796}
+</style>
+<style id="qe-mobile">
+html,body{overflow-x:hidden}
+img,canvas,svg{max-width:100%}
+/*qe-tab*/@media (min-width:821px) and (max-width:1100px){header *{white-space:nowrap}header a{padding-left:10px!important;padding-right:10px!important;letter-spacing:.06em!important}header [style*="gap"]{gap:14px!important}header [style*=" 56px"],header[style*=" 56px"]{padding-left:24px!important;padding-right:24px!important}}
+/*qe-w1440*/[style*="width: 1440px"]{width:100%!important;max-width:100%!important}
+@media (max-width:820px){
+ [style*="width: 1440px"]{width:100%!important;max-width:100%!important;overflow:hidden}
+ [style*="grid-template-columns"]{grid-template-columns:1fr!important}
+ [style*="padding"][style*=" 56px"]{padding-left:20px!important;padding-right:20px!important}
+ [style*="font: 400 86px"]{font-size:50px!important}
+ [style*="font: 400 54px"],[style*="font: italic 400 52px"]{font-size:34px!important}
+ [style*="font: 400 46px"]{font-size:30px!important}
+ header [style*="display: flex"]{flex-wrap:wrap;gap:10px 16px!important}
+ [style*="justify-content: space-between"]{flex-wrap:wrap;gap:16px}
+ [style*="width: 760px"],[style*="width: 600px"],[style*="width: 700px"],[style*="width: 860px"],[style*="width: 640px"],[style*="width: 660px"]{max-width:100%!important}
+ [style*="gap: 56px"][style*="align-items: flex-start"]{flex-direction:column!important;gap:28px!important}
+ [style*="flex: 0 0"]{flex:1 1 auto!important;width:100%!important;max-width:100%!important;position:static!important}
+ [style*="width: 388px"]{width:100%!important}
+ [style*="display: flex"][style*="gap: 24px"],[style*="display: flex"][style*="gap: 32px"],[style*="display: flex"][style*="gap: 40px"]{flex-wrap:wrap}
+ [style*="gap: 28px"][style*="align-items: flex-start"]{flex-direction:column!important}
+ [style*="flex: 1 1 0px"]{width:100%!important;flex:none!important}
+ /*qe-foot-nowrap*/[style*="min-height: 36px"]{white-space:nowrap}
+}
+</style>
+</helmet>
+<footer style="background:#05060a;border-top:1px solid #1d2030;color:#ece6d6">
+  <div style="max-width:1280px;margin:0 auto;padding:64px 56px 32px;display:grid;grid-template-columns:repeat(4,1fr);gap:48px">
+    <div style="display:flex;flex-direction:column;gap:14px;grid-column:span 2;max-width:520px">
+      <div style="font:400 32px/1 'IM Fell English',Georgia,serif">Quinta Essentia</div>
+      <p style="margin:0;font:italic 400 21px/1.4 'IM Fell English',Georgia,serif;color:#d9b46b">Quod est superius est sicut quod est inferius.</p>
+      <p style="margin:0;font:400 17px/1.55 'Newsreader',Georgia,serif;color:#a29c8b">As above, so below. Notes on open-weight models from Pablo Nelgazi.</p>
+    </div>
+    <nav aria-label="Footer" style="display:flex;flex-direction:column;gap:2px">
+      <div style="font:500 12px/1.4 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#a29c8b;margin-bottom:10px">Read</div>
+      <a href="Main.dc.html" style="min-height:36px;display:flex;align-items:center;font:400 17px/1 'Newsreader',Georgia,serif">Dispatches</a>
+      <a href="D002.dc.html" style="min-height:36px;display:flex;align-items:center;font:400 17px/1 'Newsreader',Georgia,serif">Latest dispatch</a>
+      <a href="Topics.dc.html" style="min-height:36px;display:flex;align-items:center;font:400 17px/1 'Newsreader',Georgia,serif">The Codex</a>
+    </nav>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="font:500 12px/1.4 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#a29c8b">Follow</div>
+      <p style="margin:0;font:400 17px/1.55 'Newsreader',Georgia,serif;color:#b9b3a2"><a href="feed.xml" style="display:inline-block;padding:8px 0">RSS</a> · <a href="feed.json" style="display:inline-block;padding:8px 0">JSON Feed</a> · <a href="llms.txt" style="display:inline-block;padding:8px 0">llms.txt</a> · <a href="https://github.com/Pablo3616/quinta-essentia" style="display:inline-block;padding:8px 0">GitHub</a></p>
+    </div>
+  </div>
+  <div style="max-width:1280px;margin:0 auto;padding:0 56px 40px;font:400 12px/1.5 'JetBrains Mono',monospace;letter-spacing:.06em;color:#a29c8b">© 2026 Pablo Nelgazi</div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":300}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

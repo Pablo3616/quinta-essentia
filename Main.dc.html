@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--qe-head-->
+<meta name="description" content="Teardowns, experiments, maps and tools for open-weight language models. Every post ships its method and its code.">
+<link rel="alternate" type="application/rss+xml" title="Quinta Essentia (RSS)" href="https://pablo3616.github.io/quinta-essentia/feed.xml">
+<link rel="alternate" type="application/feed+json" title="Quinta Essentia (JSON Feed)" href="https://pablo3616.github.io/quinta-essentia/feed.json">
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://pablo3616.github.io/quinta-essentia/llms.txt">
+<link rel="canonical" href="https://pablo3616.github.io/quinta-essentia/Main.dc.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "name": "Quinta Essentia", "url": "https://pablo3616.github.io/quinta-essentia/", "description": "Teardowns, experiments, maps and tools for open-weight language models. Every post ships its method and its code.", "publisher": {"@type": "Organization", "name": "Quinta Essentia", "url": "https://pablo3616.github.io/quinta-essentia/", "logo": "https://pablo3616.github.io/quinta-essentia/assets/fde0ab29e5ed2635ba3809fa22cc143b.png"}, "blogPost": [{"@type": "BlogPosting", "headline": "How much of the FFN can you delete? Zeroing activations in LFM3 1.7B on a laptop", "url": "https://pablo3616.github.io/quinta-essentia/D002.dc.html", "datePublished": "2026-12-23"}, {"@type": "BlogPosting", "headline": "Which weights wake up when you ask? An activation map of Qwen4 35B A3B", "url": "https://pablo3616.github.io/quinta-essentia/Article.dc.html", "datePublished": "2026-12-19"}]}</script>
+<link rel="icon" type="image/png" href="https://pablo3616.github.io/quinta-essentia/assets/fde0ab29e5ed2635ba3809fa22cc143b.png">
+<meta name="theme-color" content="#07080d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="./assets/90d74d366cda20409d089ec54dfdba0b.webp" type="image/webp" fetchpriority="high">
+<meta property="og:site_name" content="Quinta Essentia">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Quinta Essentia: home">
+<meta property="og:description" content="Teardowns, experiments, maps and tools for open-weight language models. Every post ships its method and its code.">
+<meta property="og:url" content="https://pablo3616.github.io/quinta-essentia/Main.dc.html">
+<meta property="og:image" content="https://pablo3616.github.io/quinta-essentia/assets/90d74d366cda20409d089ec54dfdba0b.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Quinta Essentia: home">
+<meta name="twitter:description" content="Teardowns, experiments, maps and tools for open-weight language models. Every post ships its method and its code.">
+<meta name="twitter:image" content="https://pablo3616.github.io/quinta-essentia/assets/90d74d366cda20409d089ec54dfdba0b.png">
+<!--/qe-head-->
+<title>Quinta Essentia: home</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#07080d}
+a{color:#f2d796;text-decoration:none}a:hover{color:#fff1c2}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+.lb{font:500 12px/1.4 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+.plate{background:#0b0d14;border:1px solid rgba(217,180,107,.3);box-shadow:inset 0 0 0 5px #0b0d14,inset 0 0 0 6px rgba(217,180,107,.14)}
+.card:hover{border-color:#e0b455}
+.gbtn{background:#e0b455;color:#1a1306!important}.gbtn:hover{background:#f2d796}
+.obtn:hover{background:rgba(217,180,107,.14)}
+.tw{position:absolute;width:3px;height:3px;opacity:0;animation:qe-tw 3s steps(1,end) infinite}
+@keyframes qe-tw{0%{opacity:0}46%{opacity:0}50%{opacity:1}58%{opacity:.35}64%{opacity:1}74%{opacity:.4}82%{opacity:0}100%{opacity:0}}
+.tw.w{background:#fff1c2;box-shadow:3px 0 0 #fff1c2,-3px 0 0 #fff1c2,0 3px 0 #fff1c2,0 -3px 0 #fff1c2}
+.tw.c{background:#dfe8ff;box-shadow:3px 0 0 #dfe8ff,-3px 0 0 #dfe8ff,0 3px 0 #dfe8ff,0 -3px 0 #dfe8ff}
+.tw.big.w{box-shadow:3px 0 0 #fff1c2,-3px 0 0 #fff1c2,0 3px 0 #fff1c2,0 -3px 0 #fff1c2,6px 0 0 #b9a672,-6px 0 0 #b9a672,0 6px 0 #b9a672,0 -6px 0 #b9a672}
+.tw.big.c{box-shadow:3px 0 0 #dfe8ff,-3px 0 0 #dfe8ff,0 3px 0 #dfe8ff,0 -3px 0 #dfe8ff,6px 0 0 #8e9bc0,-6px 0 0 #8e9bc0,0 6px 0 #8e9bc0,0 -6px 0 #8e9bc0}
+@media (prefers-reduced-motion:reduce){.spin,.tw{animation:none!important}.tw{opacity:.7!important}}
+.herobg{background:#07080d url(./assets/90d74d366cda20409d089ec54dfdba0b.webp) center/cover no-repeat;image-rendering:pixelated}
+</style>
+<style id="qe-mobile">
+html,body{overflow-x:hidden}
+img,canvas,svg{max-width:100%}
+/*qe-tab*/@media (min-width:821px) and (max-width:1100px){header *{white-space:nowrap}header a{padding-left:10px!important;padding-right:10px!important;letter-spacing:.06em!important}header [style*="gap"]{gap:14px!important}header [style*=" 56px"],header[style*=" 56px"]{padding-left:24px!important;padding-right:24px!important}}
+/*qe-w1440*/[style*="width: 1440px"]{width:100%!important;max-width:100%!important}
+@media (max-width:820px){
+ [style*="width: 1440px"]{width:100%!important;max-width:100%!important;overflow:hidden}
+ [style*="grid-template-columns"]{grid-template-columns:1fr!important}
+ [style*="padding"][style*=" 56px"]{padding-left:20px!important;padding-right:20px!important}
+ [style*="font: 400 86px"]{font-size:50px!important}
+ [style*="font: 400 54px"],[style*="font: italic 400 52px"]{font-size:34px!important}
+ [style*="font: 400 46px"]{font-size:30px!important}
+ header [style*="display: flex"]{flex-wrap:wrap;gap:10px 16px!important}
+ [style*="justify-content: space-between"]{flex-wrap:wrap;gap:16px}
+ [style*="width: 760px"],[style*="width: 600px"],[style*="width: 700px"],[style*="width: 860px"],[style*="width: 640px"],[style*="width: 660px"]{max-width:100%!important}
+ [style*="gap: 56px"][style*="align-items: flex-start"]{flex-direction:column!important;gap:28px!important}
+ [style*="flex: 0 0"]{flex:1 1 auto!important;width:100%!important;max-width:100%!important;position:static!important}
+ [style*="width: 388px"]{width:100%!important}
+ [style*="display: flex"][style*="gap: 24px"],[style*="display: flex"][style*="gap: 32px"],[style*="display: flex"][style*="gap: 40px"]{flex-wrap:wrap}
+ [style*="gap: 28px"][style*="align-items: flex-start"]{flex-direction:column!important}
+ [style*="flex: 1 1 0px"]{width:100%!important;flex:none!important}
+ /*qe-foot-nowrap*/[style*="min-height: 36px"]{white-space:nowrap}
+}
+/*qe-planet*/.planet img,.planet canvas,.planet svg{max-width:none!important}
+.planet,.planet [style*="width: 1440px"]{width:1440px!important;max-width:none!important;overflow:visible!important}
+@media (max-width:820px){.planet{left:calc(50% - 560px)!important;top:150px!important;transform:scale(.55);transform-origin:720px 0;opacity:.5}}
+@media (min-width:821px) and (max-width:1100px){.planet{left:calc(100% - 870px)!important;top:20px!important;transform:scale(.8);transform-origin:720px 0}}
+</style>
+</helmet>
+<div style="background:#07080d;color:#ece6d6;font-family:'Newsreader',Georgia,serif;width:1440px">
+
+<dc-import name="Nav" active="home" hint-size="100%,84px"></dc-import>
+<main>
+
+<section style="position:relative;overflow:hidden;min-height:880px;border-bottom:1px solid #1d2030">
+  <div class="herobg" aria-hidden="true" style="position:absolute;inset:0"></div>
+  <div aria-hidden="true" style="position:absolute;inset:0">
+    <sc-for list="{{ stars }}" as="s" hint-placeholder-count="15"><div class="{{ s.cls }}" style="left:{{ s.x }}px;top:{{ s.y }}px;animation-duration:{{ s.t }}s;animation-delay:{{ s.d }}s"></div></sc-for>
+  </div>
+  <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,8,13,.82) 0,rgba(7,8,13,.55) 34%,rgba(7,8,13,0) 60%)"></div>
+
+  <div class="planet" style="position:absolute;left:380px;top:-40px;width:1440px;height:960px;pointer-events:none">
+    <dc-import name="Planet" cat="{{ cat }}" hint-size="1440px,960px"></dc-import>
+  </div>
+
+  <div style="position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:104px 56px 120px">
+    <div style="max-width:600px;display:flex;flex-direction:column;gap:28px;align-items:flex-start">
+      <a class="card" href="D002.dc.html" style="display:inline-flex;align-items:center;gap:12px;border:1px solid rgba(217,180,107,.4);background:rgba(11,13,20,.8);padding:8px 16px 8px 8px;color:#ece6d6;font:400 16px/1.2 'Newsreader',Georgia,serif"><span class="lb" style="background:#e0b455;color:#1a1306;padding:5px 9px;font-size:11px">Latest</span>Dispatch 002: how much of the FFN can you delete?</a>
+      <h1 style="margin:0;font:400 86px/1.0 'IM Fell English',Georgia,serif;text-wrap:balance">Open models, taken <em style="color:#e0b455">apart</em>.</h1>
+      <p style="margin:0;font-size:22px;line-height:1.5;color:#b9b3a2;max-width:430px">Teardowns, experiments, maps and tools for open-weight language models. Every post ships its method and its code.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <a class="gbtn" href="D002.dc.html" style="display:inline-flex;align-items:center;min-height:52px;padding:0 26px;font:500 13px/1 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase">Read the latest dispatch</a>
+        <a class="obtn" href="Topics.dc.html" style="display:inline-flex;align-items:center;min-height:52px;padding:0 26px;background:#07080d;border:1px solid rgba(217,180,107,.6);color:#f2d796;font:500 13px/1 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase">Browse the codex</a>
+      </div>
+    </div>
+  </div>
+  <div class="lb" style="position:absolute;right:56px;bottom:26px;z-index:2;color:#a29c8b;text-align:right;max-width:360px;font-size:11px">Fig. I: the vessel<br>Illustration, not measured data</div>
+</section>
+
+<section style="max-width:1280px;margin:0 auto;padding:96px 56px 40px">
+  <div style="display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end;margin-bottom:44px">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="lb" style="color:#d9b46b">Latest</div>
+      <h2 style="margin:0;font:400 54px/1.05 'IM Fell English',Georgia,serif">Fresh from the athanor</h2>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <sc-for list="{{ filters }}" as="f" hint-placeholder-count="5">
+        <button type="button" aria-pressed="{{ f.pressed }}" onClick="{{ f.pick }}" class="lb" style="min-height:40px;padding:0 16px;border:1px solid {{ f.bc }};background:{{ f.bg }};color:{{ f.fg }}">{{ f.label }}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:24px;align-items:stretch">
+    <sc-for list="{{ pubs }}" as="q" hint-placeholder-count="1">
+      <a class="card" href="{{ q.href }}" style="border:1px solid rgba(217,180,107,.18);border-top:2px solid {{ q.color }};background:#0b0d14;padding:28px;display:flex;flex-direction:column;gap:12px;color:#ece6d6">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px" class="lb"><span style="color:{{ q.color }}">{{ q.label }}</span><span style="color:#a29c8b">{{ q.date }}</span></div>
+        <h3 style="margin:0;font:400 30px/1.15 'IM Fell English',Georgia,serif;text-wrap:balance">{{ q.title }}</h3>
+        <p style="margin:0;font-size:18px;line-height:1.5;color:#b9b3a2;flex:1">{{ q.dek }}</p>
+        <div class="lb" style="color:#f2d796">Read the dispatch →</div>
+      </a>
+    </sc-for>
+    <sc-for list="{{ drafts }}" as="p" hint-placeholder-count="3">
+      <div style="border:1px solid rgba(217,180,107,.18);border-top:2px solid {{ p.color }};background:#0b0d14;padding:28px;display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px" class="lb"><span style="color:{{ p.color }}">{{ p.label }}</span><span style="color:#a29c8b">In the athanor</span></div>
+        <h3 style="margin:0;font:400 30px/1.15 'IM Fell English',Georgia,serif;text-wrap:balance">{{ p.title }}</h3>
+        <p style="margin:0;font-size:18px;line-height:1.5;color:#b9b3a2">{{ p.dek }}</p>
+      </div>
+    </sc-for>
+    <sc-if value="{{ showEmpty }}" hint-placeholder-val="{{ false }}">
+      <div style="border:1px dashed rgba(217,180,107,.3);padding:40px 28px;color:#b9b3a2;font-size:19px;line-height:1.5">Nothing in this stage yet. The first vessel is still heating.</div>
+    </sc-if>
+  </div>
+</section>
+
+<section style="margin-top:96px;background:#0a0c13;border-top:1px solid #1d2030;border-bottom:1px solid #1d2030">
+  <div style="max-width:1280px;margin:0 auto;padding:88px 56px">
+    <div class="lb" style="color:#d9b46b;margin-bottom:16px">Method</div>
+    <h2 style="margin:0 0 56px;font:400 54px/1.05 'IM Fell English',Georgia,serif;max-width:760px;text-wrap:balance">Solve the model. Coagulate the understanding.</h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:40px">
+      <div style="border-top:1px solid rgba(217,180,107,.4);padding-top:24px;display:flex;flex-direction:column;gap:12px"><div style="font:italic 400 52px/1 'IM Fell English',Georgia,serif;color:#d9b46b">I</div><h3 style="margin:0;font:400 30px/1.1 'IM Fell English',Georgia,serif">Solve</h3><p style="margin:0;font-size:19px;line-height:1.5;color:#b9b3a2">Break a model, a benchmark or a claim into parts you can inspect and count.</p></div>
+      <div style="border-top:1px solid rgba(217,180,107,.4);padding-top:24px;display:flex;flex-direction:column;gap:12px"><div style="font:italic 400 52px/1 'IM Fell English',Georgia,serif;color:#d9b46b">II</div><h3 style="margin:0;font:400 30px/1.1 'IM Fell English',Georgia,serif">Observe</h3><p style="margin:0;font-size:19px;line-height:1.5;color:#b9b3a2">Run controlled experiments on ordinary hardware and record what actually changes.</p></div>
+      <div style="border-top:1px solid rgba(217,180,107,.4);padding-top:24px;display:flex;flex-direction:column;gap:12px"><div style="font:italic 400 52px/1 'IM Fell English',Georgia,serif;color:#d9b46b">III</div><h3 style="margin:0;font:400 30px/1.1 'IM Fell English',Georgia,serif">Coagulate</h3><p style="margin:0;font-size:19px;line-height:1.5;color:#b9b3a2">Publish the result, the method and the code, so anyone can repeat it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="max-width:1280px;margin:0 auto;padding:96px 56px 40px">
+  <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:44px">
+    <div class="lb" style="color:#d9b46b">The Codex</div>
+    <h2 style="margin:0;font:400 54px/1.05 'IM Fell English',Georgia,serif">Four stages of the Great Work</h2>
+    <div class="lb" style="color:#a29c8b;font-size:11px">Engravings after Splendor Solis, 1582 (public domain), rendered in pixels</div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px">
+    <sc-for list="{{ stages }}" as="s" hint-placeholder-count="4">
+      <a class="card" href="Topics.dc.html" style="display:flex;flex-direction:column;gap:10px;background:#0b0d14;border:1px solid rgba(217,180,107,.2);border-top:2px solid {{ s.color }};padding:24px 24px 28px;color:#ece6d6">
+        <img loading="lazy" decoding="async" src="{{ s.img }}" width="192" height="240" alt="{{ s.alt }}" style="display:block;image-rendering:pixelated;border:1px solid rgba(217,180,107,.28)">
+        <div class="lb" style="color:#a29c8b;margin-top:8px">Stage {{ s.n }}</div>
+        <div style="font:400 36px/1.05 'IM Fell English',Georgia,serif;color:{{ s.color }}">{{ s.name }}</div>
+        <div class="lb" style="color:#ece6d6">{{ s.tag }}</div>
+        <p style="margin:0;font-size:17px;line-height:1.45;color:#b9b3a2">{{ s.text }}</p>
+      </a>
+    </sc-for>
+  </div>
+</section>
+
+<section style="max-width:1280px;margin:0 auto;padding:96px 56px 112px">
+  <div class="plate" style="padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <h2 style="margin:0;font:400 46px/1.08 'IM Fell English',Georgia,serif;text-wrap:balance">Follow without an inbox.</h2>
+      <p style="margin:0;font-size:19px;line-height:1.45;color:#b9b3a2">No newsletter. Point a feed reader or your AI agent at the site: every dispatch arrives in full text, with its method and its status.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <a class="gbtn" href="feed.xml" style="display:inline-flex;align-items:center;min-height:52px;padding:0 24px;font:500 13px/1 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase">RSS feed</a>
+        <a class="obtn" href="feed.json" style="display:inline-flex;align-items:center;min-height:52px;padding:0 20px;border:1px solid rgba(217,180,107,.6);font:500 13px/1 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase">JSON Feed</a>
+        <a class="obtn" href="llms.txt" style="display:inline-flex;align-items:center;min-height:52px;padding:0 20px;border:1px solid rgba(217,180,107,.6);font:500 13px/1 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase">llms.txt</a>
+      </div>
+      <p class="lb" style="margin:0;color:#a29c8b;font-size:11px;line-height:1.7">For AI agents: /llms.txt · /llms-full.txt · each dispatch as Markdown in /dispatches/</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<dc-import name="Foot" hint-size="100%,300px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { cat: 0, filter: 'all' };
+    this.RUB = {
+      nigredo: { name: 'Nigredo', img: './assets/a3b77d7129905656365aaaa412878b83.png', alt: 'Engraving after Splendor Solis: a face-like sun low over a bare, dark landscape', tag: 'Teardowns', color: '#aab0c6', n: 'I', text: 'Opening the black box: architectures, tensors, routers.' },
+      albedo: { name: 'Albedo', img: './assets/15115eb66f2ceb3ece3dfbce7a13a2d7.png', alt: 'Engraving after Splendor Solis: a crowned white queen with wings facing a dark figure under an arch', tag: 'Maps', color: '#e3e7f0', n: 'II', text: 'Interpretability made visible: what a model does inside.' },
+      citrinitas: { name: 'Citrinitas', img: './assets/ea6919656dd13f7ec6dbfa54d3a59e1d.png', alt: 'Engraving after Splendor Solis: a radiant sun with a human face above a plain', tag: 'Experiments', color: '#e5c46b', n: 'III', text: 'Controlled tests and evals, each with a stated method.' },
+      rubedo: { name: 'Rubedo', img: './assets/466a4f5ae1c9549712dfb39b56a97001.png', alt: 'Engraving after Splendor Solis: a king and queen joining hands beneath a sun and a moon', tag: 'Tools', color: '#e07a60', n: 'IV', text: 'Code and utilities you can run on your own machine.' }
+    };
+  }
+  renderVals() {
+    const s = this.state, RUB = this.RUB;
+    const ids = ['all', 'nigredo', 'albedo', 'citrinitas', 'rubedo'];
+    const filters = ids.map((id) => ({
+      label: id === 'all' ? 'All' : RUB[id].name, pressed: String(s.filter === id),
+      bg: s.filter === id ? 'rgba(217,180,107,.16)' : 'transparent',
+      fg: s.filter === id ? '#f2d796' : '#ece6d6',
+      bc: s.filter === id ? '#d9b46b' : 'rgba(217,180,107,.3)',
+      pick: () => this.setState({ filter: id })
+    }));
+    const all = /*qe-data*/[{"r": "citrinitas", "live": true, "href": "D002.dc.html", "title": "How much of the FFN can you delete? Zeroing activations in LFM3 1.7B on a laptop", "dek": "Half of the values inside the FFN can go. Finding them cheaply is the catch.", "date": "Dec 2026", "tags": ["LFM3", "FFN", "Sparsity", "CPU inference", "llama.cpp"]}, {"r": "albedo", "live": true, "href": "Article.dc.html", "title": "Which weights wake up when you ask? An activation map of Qwen4 35B A3B", "dek": "An interactive map of which experts the model routes to, for four kinds of prompt.", "date": "Dec 2026", "tags": ["MoE", "Routing", "Qwen4", "Activation maps", "Interpretability"]}, {"r": "nigredo", "live": false, "href": "Main.dc.html", "title": "What is really inside a GGUF file", "dek": "A teardown of a quantised checkpoint, tensor by tensor.", "date": "", "tags": ["Open weights", "Quantisation"]}, {"r": "citrinitas", "live": false, "href": "Main.dc.html", "title": "How much does 4-bit quantisation really cost?", "dek": "One laptop, a few benchmarks, and the method written down.", "date": "", "tags": ["Quantisation", "Evals"]}, {"r": "rubedo", "live": false, "href": "Main.dc.html", "title": "A tiny harness for repeatable local evals", "dek": "The script behind the experiments, cleaned up so you can run it.", "date": "", "tags": ["Evals", "Tooling"]}]/*/qe-data*/;
+    const vis = all.filter((p) => s.filter === 'all' || s.filter === p.r);
+    const pubs = vis.filter((p) => p.live).map((p) => ({ href: p.href, date: p.date, title: p.title, dek: p.dek, color: RUB[p.r].color, label: RUB[p.r].name + ' / ' + RUB[p.r].tag }));
+    const drafts = vis.filter((p) => !p.live).map((p) => ({ title: p.title, dek: p.dek, color: RUB[p.r].color, label: RUB[p.r].name + ' / ' + RUB[p.r].tag }));
+    const stages = ['nigredo', 'albedo', 'citrinitas', 'rubedo'].map((id) => RUB[id]);
+    return { cat: 0, stars: [{"x": 288, "y": 74, "t": 2.6, "d": 0.0, "cls": "tw big w"}, {"x": 450, "y": 836, "t": 2.97, "d": 0.73, "cls": "tw c"}, {"x": 807, "y": 14, "t": 3.34, "d": 1.46, "cls": "tw w"}, {"x": 1278, "y": 23, "t": 3.71, "d": 2.19, "cls": "tw big c"}, {"x": 648, "y": 41, "t": 4.08, "d": 2.92, "cls": "tw w"}, {"x": 168, "y": 47, "t": 4.45, "d": 0.25, "cls": "tw c"}, {"x": 753, "y": 167, "t": 2.62, "d": 0.98, "cls": "tw big w"}, {"x": 135, "y": 722, "t": 2.99, "d": 1.71, "cls": "tw c"}, {"x": 714, "y": 737, "t": 3.36, "d": 2.44, "cls": "tw w"}, {"x": 549, "y": 740, "t": 3.73, "d": 3.17, "cls": "tw big c"}, {"x": 336, "y": 776, "t": 4.47, "d": 1.23, "cls": "tw w"}, {"x": 843, "y": 827, "t": 2.64, "d": 1.96, "cls": "tw big c"}, {"x": 57, "y": 833, "t": 3.01, "d": 2.69, "cls": "tw w"}, {"x": 180, "y": 848, "t": 3.38, "d": 0.02, "cls": "tw c"}, {"x": 1413, "y": 86, "t": 3.75, "d": 0.75, "cls": "tw big w"}], filters: filters, drafts: drafts, pubs: pubs, showEmpty: pubs.length === 0 && drafts.length === 0, stages: stages };
+  }
+}
+</script>
+</body>
+</html>

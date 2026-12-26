@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--qe-head-->
+<meta name="description" content="Half of the FFN values can be zeroed with little damage. Guessing which half, cheaply, is the hard part.">
+<link rel="alternate" type="application/rss+xml" title="Quinta Essentia (RSS)" href="https://pablo3616.github.io/quinta-essentia/feed.xml">
+<link rel="alternate" type="application/feed+json" title="Quinta Essentia (JSON Feed)" href="https://pablo3616.github.io/quinta-essentia/feed.json">
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://pablo3616.github.io/quinta-essentia/llms.txt">
+<link rel="canonical" href="https://pablo3616.github.io/quinta-essentia/D002.dc.html">
+<link rel="alternate" type="text/markdown" title="Markdown" href="https://pablo3616.github.io/quinta-essentia/dispatches/002-lfm3-ffn-sparsity.md">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How much of the FFN can you delete? Zeroing activations in LFM3 1.7B on a laptop", "description": "Half of the FFN values can be zeroed with little damage. Guessing which half, cheaply, is the hard part.", "url": "https://pablo3616.github.io/quinta-essentia/D002.dc.html", "datePublished": "2026-12-23", "author": {"@type": "Person", "name": "Pablo Nelgazi"}, "publisher": {"@type": "Organization", "name": "Quinta Essentia", "url": "https://pablo3616.github.io/quinta-essentia/", "logo": "https://pablo3616.github.io/quinta-essentia/assets/fde0ab29e5ed2635ba3809fa22cc143b.png"}, "keywords": ["LFM3", "FFN", "Sparsity", "CPU inference", "llama.cpp"], "articleSection": "Citrinitas / Experiments", "image": "https://pablo3616.github.io/quinta-essentia/assets/d65b54c11a9f8d9a6af4a4d7401510bd.png", "isAccessibleForFree": true, "encodingFormat": "text/html", "associatedMedia": {"@type": "MediaObject", "contentUrl": "https://pablo3616.github.io/quinta-essentia/dispatches/002-lfm3-ffn-sparsity.md", "encodingFormat": "text/markdown"}}</script>
+<link rel="icon" type="image/png" href="https://pablo3616.github.io/quinta-essentia/assets/fde0ab29e5ed2635ba3809fa22cc143b.png">
+<meta name="theme-color" content="#07080d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta property="og:site_name" content="Quinta Essentia">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How much of the FFN can you delete? Zeroing activations in LFM3 1.7B on a laptop · Quinta Essentia">
+<meta property="og:description" content="Half of the FFN values can be zeroed with little damage. Guessing which half, cheaply, is the hard part.">
+<meta property="og:url" content="https://pablo3616.github.io/quinta-essentia/D002.dc.html">
+<meta property="og:image" content="https://pablo3616.github.io/quinta-essentia/assets/90d74d366cda20409d089ec54dfdba0b.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How much of the FFN can you delete? Zeroing activations in LFM3 1.7B on a laptop · Quinta Essentia">
+<meta name="twitter:description" content="Half of the FFN values can be zeroed with little damage. Guessing which half, cheaply, is the hard part.">
+<meta name="twitter:image" content="https://pablo3616.github.io/quinta-essentia/assets/90d74d366cda20409d089ec54dfdba0b.png">
+<!--/qe-head-->
+<title>How much of the FFN can you delete? Zeroing activations in LFM3 1.7B on a laptop · Quinta Essentia</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#07080d}
+a{color:#f2d796;text-decoration:none}a:hover{color:#fff1c2}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+.lb{font:500 12px/1.4 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+.plate{background:#0b0d14;border:1px solid rgba(217,180,107,.3);box-shadow:inset 0 0 0 5px #0b0d14,inset 0 0 0 6px rgba(217,180,107,.14)}
+a.card:hover{border-color:#e0b455}
+input[type=range]{width:100%;accent-color:#d9b46b;min-height:28px}
+.toc a{color:#b9b3a2}.toc a:hover{color:#f2d796}
+h2.sec{margin:24px 0 0;font:400 40px/1.1 'IM Fell English',Georgia,serif}
+p.t{margin:0;max-width:700px;font-size:20px;line-height:1.7;color:#d6d0c0}
+</style>
+<style id="qe-mobile">
+html,body{overflow-x:hidden}
+img,canvas,svg{max-width:100%}
+/*qe-tab*/@media (min-width:821px) and (max-width:1100px){header *{white-space:nowrap}header a{padding-left:10px!important;padding-right:10px!important;letter-spacing:.06em!important}header [style*="gap"]{gap:14px!important}header [style*=" 56px"],header[style*=" 56px"]{padding-left:24px!important;padding-right:24px!important}}
+/*qe-w1440*/[style*="width: 1440px"]{width:100%!important;max-width:100%!important}
+@media (max-width:820px){
+ [style*="width: 1440px"]{width:100%!important;max-width:100%!important;overflow:hidden}
+ [style*="grid-template-columns"]{grid-template-columns:1fr!important}
+ [style*="padding"][style*=" 56px"]{padding-left:20px!important;padding-right:20px!important}
+ [style*="font: 400 86px"]{font-size:50px!important}
+ [style*="font: 400 54px"],[style*="font: italic 400 52px"]{font-size:34px!important}
+ [style*="font: 400 46px"]{font-size:30px!important}
+ header [style*="display: flex"]{flex-wrap:wrap;gap:10px 16px!important}
+ [style*="justify-content: space-between"]{flex-wrap:wrap;gap:16px}
+ [style*="width: 760px"],[style*="width: 600px"],[style*="width: 700px"],[style*="width: 860px"],[style*="width: 640px"],[style*="width: 660px"]{max-width:100%!important}
+ [style*="gap: 56px"][style*="align-items: flex-start"]{flex-direction:column!important;gap:28px!important}
+ [style*="flex: 0 0"]{flex:1 1 auto!important;width:100%!important;max-width:100%!important;position:static!important}
+ [style*="width: 388px"]{width:100%!important}
+ [style*="display: flex"][style*="gap: 24px"],[style*="display: flex"][style*="gap: 32px"],[style*="display: flex"][style*="gap: 40px"]{flex-wrap:wrap}
+ [style*="gap: 28px"][style*="align-items: flex-start"]{flex-direction:column!important}
+ [style*="flex: 1 1 0px"]{width:100%!important;flex:none!important}
+ /*qe-foot-nowrap*/[style*="min-height: 36px"]{white-space:nowrap}
+}
+</style>
+</helmet>
+<div style="background:#07080d;color:#ece6d6;font-family:'Newsreader',Georgia,serif;width:1440px">
+
+<dc-import name="Nav" active="article" hint-size="100%,84px"></dc-import>
+<main>
+<section style="max-width:1280px;margin:0 auto;padding:64px 56px 80px;display:grid;grid-template-columns:1fr 420px;gap:56px;align-items:center">
+  <div style="display:flex;flex-direction:column;gap:24px;align-items:flex-start">
+    <a href="Main.dc.html" class="lb" style="display:inline-flex;align-items:center;min-height:44px;color:#b9b3a2">← All dispatches</a>
+    <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center" class="lb"><span style="color:#e5c46b;border:1px solid #e5c46b;padding:6px 10px">Citrinitas / Experiments</span><span style="color:#a29c8b">Dispatch 002</span></div>
+    <h1 style="margin:0;font:400 69px/1.04 'IM Fell English',Georgia,serif;text-wrap:balance">How much of the FFN can you delete?</h1>
+    
+    <p style="margin:0;font-size:20px;line-height:1.55;color:#b9b3a2;max-width:560px">Half of the FFN values can be zeroed with little damage. Guessing which half, cheaply, is the hard part.</p>
+    <div class="lb" style="display:flex;flex-wrap:wrap;gap:0 22px;align-items:center;color:#a29c8b;font-size:11px"><span>By Pablo Nelgazi</span><span>Dec 2026</span><span>3 min read</span><a href="dispatches/002-lfm3-ffn-sparsity.md" style="color:#f2d796;display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:44px">Read as Markdown</a><a href="feed.xml" style="color:#f2d796;display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:44px">RSS</a></div>
+    <p class="lb" style="margin:0;color:#e5c46b;font-size:11px">Data: measured on one laptop, about 1,800 scored tokens of English technical text</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px"><span class="lb" style="border:1px solid rgba(217,180,107,.3);padding:7px 12px;color:#d6d0c0;font-size:11px">LFM3</span><span class="lb" style="border:1px solid rgba(217,180,107,.3);padding:7px 12px;color:#d6d0c0;font-size:11px">FFN</span><span class="lb" style="border:1px solid rgba(217,180,107,.3);padding:7px 12px;color:#d6d0c0;font-size:11px">Sparsity</span><span class="lb" style="border:1px solid rgba(217,180,107,.3);padding:7px 12px;color:#d6d0c0;font-size:11px">CPU inference</span><span class="lb" style="border:1px solid rgba(217,180,107,.3);padding:7px 12px;color:#d6d0c0;font-size:11px">llama.cpp</span></div>
+  </div>
+  <figure style="margin:0;display:flex;flex-direction:column;gap:16px;align-items:center">
+    <div class="plate" style="padding:20px;width:388px;box-sizing:border-box;background:#0d1024"><img src="./assets/ea6919656dd13f7ec6dbfa54d3a59e1d.png" width="348" alt="Engraving after Splendor Solis: a radiant sun with a human face above a plain" style="display:block;width:100%;height:auto;image-rendering:pixelated"></div>
+  </figure>
+</section>
+
+<div style="border-top:1px solid #1d2030;background:#0a0c13">
+  <div style="max-width:1280px;margin:0 auto;padding:72px 56px 96px;display:flex;gap:56px;align-items:flex-start">
+    <nav class="toc" aria-label="On this page" style="flex:0 0 190px;display:flex;flex-direction:column;gap:2px">
+      <div class="lb" style="color:#d9b46b;margin-bottom:10px">In this dispatch</div>
+      <a href="#where-the-time-goes" style="min-height:36px;display:flex;align-items:center;font:400 17px/1 'Newsreader',Georgia,serif">Where the time goes</a><a href="#inside-the-ffn" style="min-height:36px;display:flex;align-items:center;font:400 17px/1 'Newsreader',Georgia,serif">Inside the FFN</a><a href="#two-experiments" style="min-height:36px;display:flex;align-items:center;font:400 17px/1 'Newsreader',Georgia,serif">Two experiments</a><a href="#this-is-not-new" style="min-height:36px;display:flex;align-items:center;font:400 17px/1 'Newsreader',Georgia,serif">This is not new</a><a href="#limits" style="min-height:36px;display:flex;align-items:center;font:400 17px/1 'Newsreader',Georgia,serif">Limits</a><a href="#method-and-code" style="min-height:36px;display:flex;align-items:center;font:400 17px/1 'Newsreader',Georgia,serif">Method and code</a>
+    </nav>
+    <article style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:28px">
+      <h2 id="where-the-time-goes" class="sec" style="margin-top:0">Where the time goes</h2>
+      <p class="t">On a Ryzen 5 7520U laptop (Zen 2, AVX2, 4 threads) LFM3 1.7B Q4_K_M spends 51.9 ms on one generated token. A per-operation <code style=\"font:400 16px 'JetBrains Mono',monospace;color:#f2d796\">perf</code> trace splits it like this.</p>
+      <img src="./assets/d002-token-time.svg" alt="Time per token: FFN 28.3 ms (54%), output layer 8.1 ms (16%), convolution blocks 6.0 ms (12%), attention 5.0 ms (10%), everything else 4.5 ms (9%)." style="display:block;width:100%;max-width:700px;height:auto">
+      <p class="t">The cores are mostly computing. Waiting on RAM is about 3% of the time. So the way to go faster is to do fewer multiplications. Does the FFN need all of them?</p>
+      <h2 id="inside-the-ffn" class="sec">Inside the FFN</h2>
+      <img src="./assets/d002-ffn.svg" alt="FFN data flow: x (2048 numbers) goes through W_gate (8.8 ms) and W_up (8.7 ms) to 7680 numbers each; h = SiLU(gate) × up (0.4 ms); out = W_down·h (10.4 ms)." style="display:block;width:100%;max-width:700px;height:auto">
+      <p class="t">Many of the 7680 values in <code style=\"font:400 16px 'JetBrains Mono',monospace;color:#f2d796\">h</code> are tiny. The question is what happens if they become exactly zero.</p>
+      <h2 id="two-experiments" class="sec">Two experiments</h2>
+      <p class="t">In both, a share of <code style=\"font:400 16px 'JetBrains Mono',monospace;color:#f2d796\">h</code> is zeroed for every token and every layer. No retraining.</p>
+      <ul style="margin:0;max-width:700px;padding-left:24px;font-size:20px;line-height:1.7;color:#d6d0c0">
+      <li>First: zero the values of <code style=\"font:400 16px 'JetBrains Mono',monospace;color:#f2d796\">h</code> with the smallest magnitude. This is the best case, and it saves nothing, because you must compute <code style=\"font:400 16px 'JetBrains Mono',monospace;color:#f2d796\">h</code> to know them.</li>
+      <li>Second: decide from <code style=\"font:400 16px 'JetBrains Mono',monospace;color:#f2d796\">SiLU(gate)</code> alone, the way a real skip would have to, before computing <code style=\"font:400 16px 'JetBrains Mono',monospace;color:#f2d796\">up</code> and <code style=\"font:400 16px 'JetBrains Mono',monospace;color:#f2d796\">down</code>.</li>
+      </ul>
+      <img src="./assets/d002-zeroing.svg" alt="Perplexity by share zeroed. Smallest h: 0% 12.2, 30% 12.2, 50% 12.3, 70% 12.7, 90% 18.7. Gate only: 30% 12.8, 50% 16.5, 70% 33.6." style="display:block;width:100%;max-width:700px;height:auto">
+      <p class="t">Knowing <code style=\"font:400 16px 'JetBrains Mono',monospace;color:#f2d796\">h</code>, you can delete half of it for +1% perplexity, and 70% for +4%. Guessing from the gate, 50% already costs +35% and 70% nearly triples it. A nearly closed gate does not mean an unimportant neuron: <code style=\"font:400 16px 'JetBrains Mono',monospace;color:#f2d796\">up</code> is often large there.</p>
+      <p class="t">Fourteen easy questions barely noticed even the 90% run (13 of 14 correct), which says more about the questions than about the model.</p>
+      <h2 id="this-is-not-new" class="sec">This is not new</h2>
+      <p class="t"><a href=\"https://arxiv.org/abs/2408.14690\" style=\"color:#f2d796;padding:12px 0\">TEAL (Liu et al., ICLR 2025)</a> reports 40–50% model-wide activation sparsity with minimal degradation on Llama and Mistral models, using per-layer thresholds on the inputs of the matrices, and real decoding speed-ups with its own kernels. It also discusses CATS, which thresholds the gate output of SwiGLU layers. The failed gate test here does not refute that: the selection rule and the models differ.</p>
+      <p class="t">What this note adds is small: the same effect seen on LFM3 on an ordinary laptop, with a picture of where the time goes.</p>
+      <h2 id="limits" class="sec">Limits</h2>
+      <ul style="margin:0;max-width:700px;padding-left:24px;font-size:20px;line-height:1.7;color:#d6d0c0">
+      <li>About 1,800 scored tokens of English technical text (llama.cpp documentation). Other text may behave differently.</li>
+      <li>One model, one quantisation.</li>
+      <li>No speed-up measured. llama.cpp computes eight rows at a time, so skipping single neurons would need another kernel or weight layout.</li>
+      </ul>
+      <h2 id="method-and-code" class="sec">Method and code</h2>
+      <p class="t">llama.cpp b13655, <code style=\"font:400 16px 'JetBrains Mono',monospace;color:#f2d796\">LiquidAI/LFM3-1.7B-GGUF</code> Q4_K_M, <code style=\"font:400 16px 'JetBrains Mono',monospace;color:#f2d796\">llama-perplexity -c 512</code>. Timing: <code style=\"font:400 16px 'JetBrains Mono',monospace;color:#f2d796\">perf</code> counters around every graph operation, average of 40 tokens. In <code style=\"font:400 16px 'JetBrains Mono',monospace;color:#f2d796\">src/models/lfm-base.cpp</code> the FFN is built by hand and this custom op is applied to <code style=\"font:400 16px 'JetBrains Mono',monospace;color:#f2d796\">h</code>:</p>
+      <pre style="margin:0;max-width:700px;background:#05060a;border:1px solid rgba(217,180,107,.28);padding:20px 24px;overflow-x:auto;font:400 14px/1.7 'JetBrains Mono',monospace;color:#d6d0c0">// zero the share `p` of smallest |x| in every row (one token)
+const int64_t k = (int64_t) (p * n);
+for (int64_t i = 0; i &lt; n; ++i) { mag[i] = std::fabs(x[i]); }
+std::nth_element(mag.begin(), mag.begin() + k, mag.end());
+for (int64_t i = 0; i &lt; n; ++i) { y[i] = std::fabs(x[i]) &lt; mag[k] ? 0.0f : x[i]; }
+// gate-only run: build the same 0/1 mask from silu(gate) and multiply h by it</pre>
+      <p class="t">Experiments and text prepared with Claude (Anthropic).</p>
+    </article>
+  </div>
+</div>
+
+<section style="max-width:1280px;margin:0 auto;padding:88px 56px 104px;display:grid;grid-template-columns:repeat(2,1fr);gap:24px">
+  <div style="border:1px solid rgba(217,180,107,.16);border-top:2px solid #aab0c6;background:#0b0d14;padding:28px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;justify-content:space-between;gap:12px" class="lb"><span style="color:#aab0c6">Next / Nigredo</span><span style="color:#a29c8b">In the athanor</span></div><h3 style="margin:0;font:400 28px/1.15 'IM Fell English',Georgia,serif">What is really inside a GGUF file</h3></div>
+  <a class="card" href="Topics.dc.html" style="border:1px solid rgba(217,180,107,.3);background:#0b0d14;padding:28px;display:flex;flex-direction:column;gap:10px;color:#ece6d6;justify-content:space-between">
+    <h3 style="margin:0;font:400 28px/1.15 'IM Fell English',Georgia,serif">Browse the Codex by stage and tag</h3>
+    <div class="lb" style="color:#f2d796">Open the Codex →</div>
+  </a>
+</section>
+
+</main>
+
+<dc-import name="Foot" hint-size="100%,300px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3000}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

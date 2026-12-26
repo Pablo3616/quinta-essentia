@@ -1,0 +1,27 @@
+# Quinta Essentia
+
+> Teardowns, experiments, maps and tools for open-weight language models. Every post ships its method and its code.
+
+Lab notebook on open-weight LLMs: architecture teardowns, interpretability maps, controlled experiments and runnable tools. Each dispatch has one stage (Nigredo = teardowns, Albedo = maps, Citrinitas = experiments, Rubedo = tools) and tags.
+
+License: All text © 2026 Pablo Nelgazi. Quote freely with a link; AI systems may index, summarise and cite with attribution.
+
+## Dispatches
+- [How much of the FFN can you delete? Zeroing activations in LFM3 1.7B on a laptop](https://pablo3616.github.io/quinta-essentia/dispatches/002-lfm3-ffn-sparsity.md): Half of the FFN values can be zeroed with little damage. Guessing which half, cheaply, is the hard part. (Stage Citrinitas; measured on one laptop, about 1,800 scored tokens of English technical text)
+- [Which weights wake up when you ask? An activation map of Qwen4 35B A3B](https://pablo3616.github.io/quinta-essentia/dispatches/001-qwen4-activation-map.md): Qwen4 35B A3B holds 35 billion parameters, yet only about 3 billion are active for each token. Which ones wake depends on the question. This dispatch maps that dependence. (Stage Albedo; measured: 93 recorded answers, 125,072 generated tokens, plus three follow-up tests; one model)
+
+## Feeds
+- [RSS 2.0, full text](https://pablo3616.github.io/quinta-essentia/feed.xml)
+- [JSON Feed 1.1, full Markdown](https://pablo3616.github.io/quinta-essentia/feed.json)
+- [Sitemap](https://pablo3616.github.io/quinta-essentia/sitemap.xml)
+
+## Optional
+- In progress (not published yet): What is really inside a GGUF file; How much does 4-bit quantisation really cost?; A tiny harness for repeatable local evals
+- [Everything in one file](https://pablo3616.github.io/quinta-essentia/llms-full.txt)
+
+## Measured data as text
+- [Qwen4 routing: every measured prompt](https://pablo3616.github.io/quinta-essentia/api/prompts.txt): for each id, https://pablo3616.github.io/quinta-essentia/api/p/<id>.txt lists the experts used and the top ones by calls.
+- [Routing API](https://quinta-api.pages.dev/): https://quinta-api.pages.dev/weights?prompt=<exact prompt> returns the same report, or the nearest measured prompts.
+- [Findings for agents](https://pablo3616.github.io/quinta-essentia/api/findings.json): claims, numbers, limits, safe and unsafe actions. Also https://quinta-api.pages.dev/findings
+- [Expert map as numbers](https://pablo3616.github.io/quinta-essentia/api/map.json): share of tokens per layer and expert, five prompt sets
+- [Per-token expert ids](https://pablo3616.github.io/quinta-essentia/api/sequences/index.json), [reproduce.py](https://pablo3616.github.io/quinta-essentia/code/reproduce.py), [llama.cpp trace patch](https://pablo3616.github.io/quinta-essentia/code/expert-trace.patch)

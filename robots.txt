@@ -1,0 +1,9 @@
+# Humans and AI crawlers welcome. Full text: /llms-full.txt, feeds: /feed.xml /feed.json
+User-agent: *
+Allow: /
+Disallow: /content/
+Disallow: /build.py
+Disallow: /AGENTS.md
+Disallow: /CLAUDE.md
+
+Sitemap: https://pablo3616.github.io/quinta-essentia/sitemap.xml

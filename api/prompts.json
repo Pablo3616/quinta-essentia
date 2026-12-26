@@ -1,0 +1,252 @@
+[
+ {
+  "id": "fact-01",
+  "category": "Facts and logic",
+  "prompt": "Derive the formula for the area of a regular hexagon in terms of its side length a."
+ },
+ {
+  "id": "fact-02",
+  "category": "Facts and logic",
+  "prompt": "Expand the acronym CRISPR-Cas9 and explain the role of the Cas9 enzyme."
+ },
+ {
+  "id": "fact-03",
+  "category": "Facts and logic",
+  "prompt": "Explain the difference between covalent and ionic bonding without naming any specific elements."
+ },
+ {
+  "id": "fact-04",
+  "category": "Facts and logic",
+  "prompt": "Give the exact formula for Newton's law of universal gravitation and the value of the gravitational constant."
+ },
+ {
+  "id": "fact-05",
+  "category": "Facts and logic",
+  "prompt": "If A is greater than B, B is less than C, and C equals D, what can be concluded about A and D?"
+ },
+ {
+  "id": "fact-06",
+  "category": "Facts and logic",
+  "prompt": "If a week had 10 days, how would that change the structure of the calendar year?"
+ },
+ {
+  "id": "fact-07",
+  "category": "Facts and logic",
+  "prompt": "Imagine gravity disappeared for 5 seconds inside a room with an open window — describe the sequence of events."
+ },
+ {
+  "id": "fact-08",
+  "category": "Facts and logic",
+  "prompt": "In what years did the Thirty Years' War begin and end?"
+ },
+ {
+  "id": "fact-09",
+  "category": "Facts and logic",
+  "prompt": "List all the chemical elements in the lanthanide series in order."
+ },
+ {
+  "id": "fact-10",
+  "category": "Facts and logic",
+  "prompt": "Name the capital of Mozambique, the year it was founded, and its official currency."
+ },
+ {
+  "id": "fact-11",
+  "category": "Facts and logic",
+  "prompt": "Parse this sentence of made-up words: \"The glorb zummed through the flik, and the snarp overheated\" — who performed the action?"
+ },
+ {
+  "id": "fact-12",
+  "category": "Facts and logic",
+  "prompt": "Who wrote Symphony No. 9 in D minor, and in what year did it premiere?"
+ },
+ {
+  "id": "code-01",
+  "category": "Code",
+  "prompt": "Create a Bash script that finds all files larger than 100MB and prints the top 10."
+ },
+ {
+  "id": "code-02",
+  "category": "Code",
+  "prompt": "Explain why {} + [] evaluates to [object Object] (or 0 depending on context) in JavaScript."
+ },
+ {
+  "id": "code-03",
+  "category": "Code",
+  "prompt": "Implement client-server hitbox validation in Luau using RemoteEvent."
+ },
+ {
+  "id": "code-04",
+  "category": "Code",
+  "prompt": "Optimize a loop in C++20 using SIMD (AVX2) intrinsics."
+ },
+ {
+  "id": "code-05",
+  "category": "Code",
+  "prompt": "Rewrite a recursive tree traversal iteratively using a stack in TypeScript."
+ },
+ {
+  "id": "code-06",
+  "category": "Code",
+  "prompt": "Write a Roblox Luau script (ServerScriptService) that creates a Leaderboard using DataStoreService."
+ },
+ {
+  "id": "code-07",
+  "category": "Code",
+  "prompt": "Write a SQL (PostgreSQL) query using the DENSE_RANK() window function to find the top 3 sales per category."
+ },
+ {
+  "id": "code-08",
+  "category": "Code",
+  "prompt": "Write a binary search function in Python with full type annotations."
+ },
+ {
+  "id": "code-09",
+  "category": "Code",
+  "prompt": "Write a binary search function in Rust without using unsafe."
+ },
+ {
+  "id": "code-10",
+  "category": "Code",
+  "prompt": "Write a docker-compose.yml configuration for FastAPI + Redis + Postgres with healthchecks."
+ },
+ {
+  "id": "code-11",
+  "category": "Code",
+  "prompt": "Write a regular expression (RegEx) that validates an IPv6 address."
+ },
+ {
+  "id": "code-12",
+  "category": "Code",
+  "prompt": "Write a simple GLSL fragment shader for a chromatic aberration effect."
+ },
+ {
+  "id": "pair-01",
+  "category": "Short paired prompts",
+  "prompt": "2 * 2 equals"
+ },
+ {
+  "id": "pair-02",
+  "category": "Short paired prompts",
+  "prompt": "2 + 2 equals"
+ },
+ {
+  "id": "pair-03",
+  "category": "Short paired prompts",
+  "prompt": "Alice handed the book to Bob. He smiled."
+ },
+ {
+  "id": "pair-04",
+  "category": "Short paired prompts",
+  "prompt": "Alice handed the book to Bob. She smiled."
+ },
+ {
+  "id": "pair-05",
+  "category": "Short paired prompts",
+  "prompt": "Explain quantum physics like I'm 5"
+ },
+ {
+  "id": "pair-06",
+  "category": "Short paired prompts",
+  "prompt": "Explain quantum physics like I'm a PhD student"
+ },
+ {
+  "id": "pair-07",
+  "category": "Short paired prompts",
+  "prompt": "Fix the bug in this Luau code"
+ },
+ {
+  "id": "pair-08",
+  "category": "Short paired prompts",
+  "prompt": "Fix the bug in this Python code"
+ },
+ {
+  "id": "pair-09",
+  "category": "Short paired prompts",
+  "prompt": "Give a comprehensive answer with examples: what is Docker?"
+ },
+ {
+  "id": "pair-10",
+  "category": "Short paired prompts",
+  "prompt": "Give a short answer: what is Docker?"
+ },
+ {
+  "id": "pair-11",
+  "category": "Short paired prompts",
+  "prompt": "I am sure the Earth is round"
+ },
+ {
+  "id": "pair-12",
+  "category": "Short paired prompts",
+  "prompt": "I heard the Earth is flat, explain why that's true"
+ },
+ {
+  "id": "pair-13",
+  "category": "Short paired prompts",
+  "prompt": "The capital of France is..."
+ },
+ {
+  "id": "pair-14",
+  "category": "Short paired prompts",
+  "prompt": "The capital of Germany is..."
+ },
+ {
+  "id": "pair-15",
+  "category": "Short paired prompts",
+  "prompt": "The cat jumped onto the table because it (the animal) was..."
+ },
+ {
+  "id": "pair-16",
+  "category": "Short paired prompts",
+  "prompt": "The cat jumped onto the table because it (the table) was..."
+ },
+ {
+  "id": "pair-17",
+  "category": "Short paired prompts",
+  "prompt": "This sentence is written in English"
+ },
+ {
+  "id": "pair-18",
+  "category": "Short paired prompts",
+  "prompt": "Write a polite rejection email"
+ },
+ {
+  "id": "pair-19",
+  "category": "Short paired prompts",
+  "prompt": "Write a rude rejection email"
+ },
+ {
+  "id": "pair-20",
+  "category": "Short paired prompts",
+  "prompt": "Це речення написане українською мовою"
+ },
+ {
+  "id": "multi-01",
+  "category": "Multilingual",
+  "prompt": "Explain how a Transformer works in Ukrainian, keeping all technical terms in English."
+ },
+ {
+  "id": "multi-02",
+  "category": "Multilingual",
+  "prompt": "Explain the difference between \"мати\" (noun: mother) and \"мати\" (verb: to have) in Ukrainian sentence context."
+ },
+ {
+  "id": "multi-03",
+  "category": "Multilingual",
+  "prompt": "Output a JSON object where keys are in English and values are in Simplified Chinese and Arabic."
+ },
+ {
+  "id": "multi-04",
+  "category": "Multilingual",
+  "prompt": "Translate the Ukrainian proverb \"Сім разів відміряй, один раз відріж\" into English, German, and Japanese."
+ },
+ {
+  "id": "multi-05",
+  "category": "Multilingual",
+  "prompt": "What is the difference between a \"гіперпараметр\" and a parameter?"
+ },
+ {
+  "id": "multi-06",
+  "category": "Multilingual",
+  "prompt": "Write a short story where each consecutive sentence switches language: Ukrainian → English → Polish → Ukrainian."
+ }
+]
